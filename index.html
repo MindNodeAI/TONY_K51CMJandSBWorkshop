@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顧客旅程地圖與服務藍圖實戰工作台 | TONY 老師體驗與服務架構學院</title>
+    <!-- Chosen Palette: Editorial Forest & Lime (Background: #F7F6F2, Surface: #FFFFFF, Dark Panel: #12231E, Primary: #1A5341, Lime Accent: #CBE857) -->
+    <!-- Application Structure Plan: Full-stack Firebase SaaS upgrade preserving 100% of the original CX & Service Blueprint Studio features while adding an Auth Gate (Email Double Opt-in + Google OAuth + Identity Selection), RBAC protecting creator mindnodeai@gmail.com, Admin Dashboard with login history logs, UTF-8 BOM CSV export, AI Date-Range Analytics Report with Word (.doc) export, TONY Advisor Profile section, and official copyright footer. -->
+    <!-- Visualization & Content Choices: (1) Interactive CJM Emotion Curve & Builder -> Chart.js Line Chart + Structured Zone A/B/C Grid -> Real-time updates -> Chart.js (Canvas) + Vanilla JS. (2) Interactive 5-Swimlane Service Blueprint Builder -> Dynamic 5-Row Architectural Matrix -> HTML/CSS Grid/JS. (3) NN/g Practice Gaps & Cross-Industry ROI Charts -> Horizontal Bar Charts -> Chart.js (Canvas). (4) Admin Dashboard & AI Analytics Report -> Dynamic Firestore User Management + Word Export -> HTML/CSS/JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #F7F6F2;
+            color: #16241F;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            overflow-x: hidden;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 360px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+        .cjm-chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 220px;
+            max-height: 250px;
+        }
+        .lime-underline {
+            background: linear-gradient(transparent 62%, #CBE857 62%);
+            padding: 0 4px;
+            border-radius: 2px;
+        }
+        .dark-card {
+            background-color: #12231E;
+            color: #F4F6F5;
+        }
+        .line-of-visibility {
+            border-top: 3px dashed #D97706;
+            position: relative;
+        }
+        .line-standard {
+            border-top: 2px dotted #94A3B8;
+            position: relative;
+        }
+        .nav-pill-active {
+            background-color: #12231E;
+            color: #FFFFFF;
+        }
+        .nav-pill-inactive {
+            color: #3B4A44;
+        }
+        .nav-pill-inactive:hover {
+            background-color: #EAE8E1;
+        }
+        .zoom-stage {
+            transform-origin: top left;
+            transition: transform 0.2s ease;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: #FFFFFF; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#CBE857] selection:text-[#12231E]">
+
+    <div id="auth-gate-screen" class="min-h-screen flex flex-col justify-between bg-[#F7F6F2] px-4 py-8">
+        <div class="max-w-5xl w-full mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <div class="flex items-center gap-3.5">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984" alt="TONY Studio Logo" class="h-14 w-auto object-contain rounded-xl bg-white p-1.5 shadow-xs border border-[#E2DFD7]">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#CBE857] text-[#12231E] text-[11px] font-extrabold tracking-wide">TONY STUDIO • SAAS EDITION</span>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-[#12231E] mt-1">顧客旅程地圖與服務藍圖實戰工作台</h1>
+                    </div>
+                </div>
+
+                <div class="dark-card rounded-3xl p-6 sm:p-7 shadow-xl border border-[#243B34] space-y-4">
+                    <div class="text-xs font-extrabold text-[#CBE857] tracking-wider uppercase">HUMAN INSIGHT, SERVICE ENGINEERED</div>
+                    <h2 class="text-2xl font-extrabold text-white leading-snug">
+                        體驗架構 × 營運交付藍圖<br>AI 輔助企業實戰工作站
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#D3DDD9] leading-relaxed">
+                        專為企業顧問、產品經理與數位轉型團隊打造。登入後即可解鎖「顧客旅程地圖規劃器 (CJM Builder)」、「五層服務藍圖產生器 (Service Blueprint)」、跨產業量化實證庫與 2026 代理型 AI 治理模擬器。
+                    </p>
+                    <div class="flex items-center gap-3 pt-3 border-t border-[#243B34]">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027" alt="TONY 楊文澤 老師" class="w-12 h-12 rounded-full object-cover border-2 border-[#CBE857] shrink-0">
+                        <div class="text-xs">
+                            <div class="font-extrabold text-white">TONY 楊文澤 老師 設計監製</div>
+                            <div class="text-[#94ACA3]">資深數位行銷科技顧問 • 生成式 AI 創作者 • 創業導師</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#12231E] shadow-xl space-y-5">
+                    <div class="flex rounded-xl bg-[#F7F6F2] p-1 border border-[#E2DFD7]">
+                        <button type="button" id="tab-login-btn" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold bg-[#12231E] text-[#CBE857] transition cursor-pointer">
+                            會員登入
+                        </button>
+                        <button type="button" id="tab-register-btn" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold text-[#3D4D47] hover:text-[#12231E] transition cursor-pointer">
+                            新會員註冊
+                        </button>
+                    </div>
+
+                    <div id="auth-feedback-box" class="hidden rounded-xl p-3.5 text-xs font-bold leading-relaxed"></div>
+
+                    <form id="login-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-[#12231E] mb-1">電子信箱 (Email)</label>
+                            <input type="email" id="login-email" required placeholder="請輸入您的註冊信箱" class="w-full rounded-xl border border-[#D8D4C9] px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-[#1A5341]">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="block text-xs font-bold text-[#12231E]">密碼</label>
+                                <button type="button" id="forgot-pwd-btn" class="text-[11px] font-bold text-[#1A5341] hover:underline cursor-pointer">忘記密碼？</button>
+                            </div>
+                            <div class="relative">
+                                <input type="password" id="login-password" required placeholder="請輸入密碼" class="w-full rounded-xl border border-[#D8D4C9] px-3.5 py-2.5 pr-11 text-xs sm:text-sm focus:outline-none focus:border-[#1A5341]">
+                                <button type="button" data-target="login-password" class="toggle-pwd-btn absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 hover:text-[#12231E] cursor-pointer" title="顯示/隱藏密碼">👁️</button>
+                            </div>
+                        </div>
+
+                        <div id="login-identity-wrap" class="bg-[#F7F6F2] p-3 rounded-xl border border-[#E2DFD7]">
+                            <label class="block text-[11px] font-bold text-[#3D4D47] mb-1.5">Google 快速登入預設身分別（首次使用 Google 登入時寫入）</label>
+                            <div class="grid grid-cols-2 gap-2 text-xs">
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-[#D8D4C9] cursor-pointer">
+                                    <input type="radio" name="google-identity" value="TONY老師學員" checked class="accent-[#1A5341]">
+                                    <span class="font-bold text-[#12231E]">TONY老師學員</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-white p-2 rounded-lg border border-[#D8D4C9] cursor-pointer">
+                                    <input type="radio" name="google-identity" value="非學員(一般訪客)" class="accent-[#1A5341]">
+                                    <span class="font-bold text-[#3D4D47]">非學員(一般訪客)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-[#12231E] text-[#CBE857] text-xs sm:text-sm font-extrabold hover:bg-[#1D352E] shadow-sm transition cursor-pointer">
+                            登入實戰工作台 →
+                        </button>
+
+                        <div class="relative flex py-1 items-center">
+                            <div class="grow border-t border-[#E2DFD7]"></div>
+                            <span class="shrink mx-3 text-[11px] font-bold text-slate-400">或使用第三方帳號快速登入</span>
+                            <div class="grow border-t border-[#E2DFD7]"></div>
+                        </div>
+
+                        <button type="button" id="google-login-btn" class="w-full py-2.5 rounded-xl bg-white border-2 border-[#D8D4C9] text-[#12231E] text-xs sm:text-sm font-extrabold hover:bg-[#F7F6F2] flex items-center justify-center gap-2 transition cursor-pointer">
+                            <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-black text-xs">G</span>
+                            <span>使用 Google 帳號一鍵登入</span>
+                        </button>
+                    </form>
+
+                    <form id="register-form" class="hidden space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-[#12231E] mb-1">身分選擇 <span class="text-rose-600">*</span></label>
+                            <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                <label class="flex items-center gap-2 bg-[#F7F6F2] p-2.5 rounded-xl border border-[#D8D4C9] cursor-pointer">
+                                    <input type="radio" name="reg-identity" value="TONY老師學員" checked class="accent-[#1A5341]">
+                                    <span class="font-extrabold text-[#12231E]">🎓 TONY老師學員</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-[#F7F6F2] p-2.5 rounded-xl border border-[#D8D4C9] cursor-pointer">
+                                    <input type="radio" name="reg-identity" value="非學員(一般訪客)" class="accent-[#1A5341]">
+                                    <span class="font-bold text-[#3D4D47]">👤 非學員(一般訪客)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#12231E] mb-1">真實姓名 <span class="text-rose-600">*</span></label>
+                            <input type="text" id="reg-name" required placeholder="請輸入您的真實姓名（供學員識別與報表使用）" class="w-full rounded-xl border border-[#D8D4C9] px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#1A5341]">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#12231E] mb-1">電子信箱 (Email) <span class="text-rose-600">*</span></label>
+                            <input type="email" id="reg-email" required placeholder="name@example.com" class="w-full rounded-xl border border-[#D8D4C9] px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#1A5341]">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#12231E] mb-1">設定登入密碼（至少 6 碼） <span class="text-rose-600">*</span></label>
+                            <div class="relative">
+                                <input type="password" id="reg-password" required minlength="6" placeholder="請設定密碼" class="w-full rounded-xl border border-[#D8D4C9] px-3.5 py-2 pr-11 text-xs sm:text-sm focus:outline-none focus:border-[#1A5341]">
+                                <button type="button" data-target="reg-password" class="toggle-pwd-btn absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-500 hover:text-[#12231E] cursor-pointer" title="顯示/隱藏密碼">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-[#FFF8E7] border border-[#F3D999] p-3 text-[11px] text-[#7A4900] leading-relaxed">
+                            <strong>📩 溫馨提醒：</strong>註冊確認信有時會跑到<strong>「垃圾郵件匣」</strong>，請記得前往確認唷！完成信箱驗證後方可正式登入系統。
+                        </div>
+
+                        <button type="submit" id="reg-submit-btn" class="w-full py-3 rounded-xl bg-[#1A5341] text-white text-xs sm:text-sm font-extrabold hover:bg-[#144032] shadow-sm transition cursor-pointer">
+                            送出註冊並發送驗證信
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer class="max-w-5xl w-full mx-auto text-center text-xs text-[#4C635A] pt-6 border-t border-[#E2DFD7]">
+            © 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.
+        </footer>
+    </div>
+
+    <div id="main-app-wrapper" class="hidden">
+        <header class="sticky top-0 z-40 bg-[#F7F6F2]/95 backdrop-blur border-b border-[#E2DFD7] no-print">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                    <div class="flex items-center gap-3">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984" alt="TONY Studio Logo" class="h-10 w-auto object-contain rounded-xl bg-white p-1 border border-[#E2DFD7] shadow-2xs">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-sm sm:text-base text-[#12231E] tracking-tight">體驗架構與服務藍圖實戰學院</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-[11px] text-[#4C635A]">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block" id="storage-dot"></span>
+                                <span id="current-user-banner">會員已驗證登入 • 單一事實來源就緒</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+                        <a href="#sec-overview" class="px-3 py-1.5 rounded-lg nav-pill-inactive transition">總覽與定位</a>
+                        <a href="#sec-cjm-studio" class="px-3 py-1.5 rounded-lg bg-[#CBE857]/60 text-[#12231E] hover:bg-[#CBE857] transition">★ 顧客旅程實作器</a>
+                        <a href="#sec-sb-studio" class="px-3 py-1.5 rounded-lg bg-[#1A5341]/10 text-[#1A5341] hover:bg-[#1A5341]/20 transition">★ 服務藍圖實作器</a>
+                        <a href="#sec-flow" class="px-3 py-1.5 rounded-lg nav-pill-inactive transition">縮放流程圖</a>
+                        <a href="#sec-cases" class="px-3 py-1.5 rounded-lg nav-pill-inactive transition">跨產業實證</a>
+                        <a href="#sec-ai" class="px-3 py-1.5 rounded-lg nav-pill-inactive transition">2026 代理型 AI</a>
+                        <a href="#sec-tony-bio" class="px-3 py-1.5 rounded-lg nav-pill-inactive transition">TONY 顧問簡介</a>
+                    </nav>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="open-admin-btn" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#CBE857] text-[#12231E] border border-[#12231E] hover:brightness-95 shadow-xs transition cursor-pointer">
+                            <span>🛡️</span>
+                            <span>進入管理後台</span>
+                        </button>
+                        <button type="button" id="open-api-modal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFF8E7] text-[#8A5300] border border-[#F3D999] hover:bg-[#FDEFC8] transition cursor-pointer">
+                            <span>🔑</span>
+                            <span id="api-badge-label">設定 Gemini API Key</span>
+                        </button>
+                        <button type="button" id="open-data-modal" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#12231E] text-white hover:bg-[#1E3830] transition cursor-pointer">
+                            <span>💾</span>
+                            <span>匯出 / 雲端結構</span>
+                        </button>
+                        <button type="button" id="logout-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 transition cursor-pointer">
+                            <span>登出</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="admin-dashboard-section" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4 no-print">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#12231E] shadow-xl space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2DFD7] pb-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#12231E] text-[#CBE857] text-[11px] font-extrabold tracking-wider uppercase">
+                            ADMIN CONTROL CENTER • RBAC 最高管理權限後台
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-[#12231E] mt-1">會員權限治理、登錄歷史追蹤與 AI 營運分析報告</h2>
+                        <p class="text-xs text-[#4A5B54] mt-0.5">
+                            系統創作者帳號 <code class="bg-[#F7F6F2] px-1.5 py-0.5 rounded font-bold text-[#1A5341]">mindnodeai@gmail.com</code> 受最高權限鎖定保護（不可刪除、不可降維）。
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="refresh-admin-users" class="px-3.5 py-2 rounded-xl bg-[#F7F6F2] border border-[#D8D4C9] text-xs font-bold text-[#12231E] hover:bg-[#EAE8E1] cursor-pointer">
+                            🔄 重新整理名單
+                        </button>
+                        <button type="button" id="export-csv-btn" class="px-4 py-2 rounded-xl bg-[#1A5341] text-white text-xs font-extrabold hover:bg-[#144032] shadow-xs cursor-pointer">
+                            📊 匯出 CSV (Excel UTF-8 BOM)
+                        </button>
+                        <button type="button" id="close-admin-btn" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100 cursor-pointer">
+                            收合後台
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#E2DFD7]">
+                        <div class="text-[#4C635A] font-bold">總註冊會員數</div>
+                        <div class="text-2xl font-extrabold text-[#12231E] mt-1" id="stat-total-users">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#E2DFD7]">
+                        <div class="text-[#4C635A] font-bold">TONY老師學員數</div>
+                        <div class="text-2xl font-extrabold text-[#1A5341] mt-1" id="stat-student-users">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#E2DFD7]">
+                        <div class="text-[#4C635A] font-bold">非學員(一般訪客)</div>
+                        <div class="text-2xl font-extrabold text-amber-700 mt-1" id="stat-guest-users">0</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-[#12231E] text-white">
+                        <div class="text-[#CBE857] font-bold">累積總登錄次數</div>
+                        <div class="text-2xl font-extrabold text-white mt-1" id="stat-total-logins">0</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto border border-[#D8D4C9] rounded-2xl">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-[#12231E] text-white">
+                                <th class="p-3 font-bold">真實姓名</th>
+                                <th class="p-3 font-bold">電子信箱 (Email)</th>
+                                <th class="p-3 font-bold">身分別</th>
+                                <th class="p-3 font-bold">權限角色 (RBAC)</th>
+                                <th class="p-3 font-bold">註冊時間</th>
+                                <th class="p-3 font-bold text-center">登錄次數</th>
+                                <th class="p-3 font-bold text-right">管理與歷史操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody" class="divide-y divide-[#EAE8E1] bg-white">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="member-history-drawer" class="hidden rounded-2xl bg-[#F7F6F2] p-5 border border-[#D8D4C9] space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-[#12231E]" id="history-drawer-title">📜 會員登錄與操作歷史紀錄</h3>
+                        <button type="button" id="close-history-drawer" class="text-xs font-bold text-slate-500 hover:text-slate-900 cursor-pointer">關閉紀錄 ✕</button>
+                    </div>
+                    <div id="history-drawer-list" class="max-h-56 overflow-y-auto space-y-2 text-xs">
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-[#12231E] text-white p-6 border border-[#28443C] space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#28443C] pb-3.5">
+                        <div>
+                            <div class="text-[11px] font-extrabold text-[#CBE857] uppercase tracking-wider">AI ANALYTICS & WORD EXPORT ENGINE</div>
+                            <h3 class="text-lg font-extrabold text-white mt-0.5">✨ 區間會員營運與學習行為 AI 分析報告</h3>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <div class="flex items-center gap-1.5 bg-[#192F29] px-3 py-1.5 rounded-xl border border-[#2C4C43]">
+                                <span class="text-[#94ACA3]">起：</span>
+                                <input type="date" id="report-start-date" class="bg-transparent text-white font-mono focus:outline-none">
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-[#192F29] px-3 py-1.5 rounded-xl border border-[#2C4C43]">
+                                <span class="text-[#94ACA3]">訖：</span>
+                                <input type="date" id="report-end-date" class="bg-transparent text-white font-mono focus:outline-none">
+                            </div>
+                            <button type="button" id="generate-ai-report-btn" class="px-4 py-2 rounded-xl bg-[#CBE857] text-[#12231E] font-extrabold hover:brightness-95 cursor-pointer">
+                                生成 AI 分析報告
+                            </button>
+                            <button type="button" id="export-word-report-btn" class="px-4 py-2 rounded-xl bg-white text-[#12231E] font-extrabold hover:bg-[#EFECE4] cursor-pointer">
+                                📄 輸出成 Word 檔 (.doc)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="ai-report-output" class="bg-[#192F29] rounded-2xl p-5 border border-[#2C4C43] text-xs sm:text-sm text-[#E2ECE8] leading-relaxed whitespace-pre-line min-h-[140px]">
+                        請選擇起訖時間區間，點擊「生成 AI 分析報告」即可彙整該區間內之學員註冊結構、活躍登錄頻率、身分轉換趨勢與教學營運建議（支援一鍵輸出為 Microsoft Word 檔案）。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-14">
+
+            <section id="sec-overview" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAE8E1] text-[#354B43] text-xs font-bold tracking-wide">
+                        <span>HUMAN INSIGHT, SERVICE ENGINEERED • 體驗與營運雙軸實戰</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#12231E] leading-[1.2] tracking-tight">
+                        先建顧客旅程洞察，<br>
+                        再串聯<span class="lime-underline">服務藍圖營運閉環。</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-[#3D4D47] leading-relaxed max-w-2xl">
+                        以<strong>顧客旅程地圖（CJM）</strong>採取「由外而內」視角鎖定關鍵時刻與情緒谷底，再推進<strong>服務藍圖（Service Blueprint）</strong>穿透可視線，揪出佔實際工時 20%–40% 的隱藏手動交接與系統斷裂。本工作台整合完整研究框架與<strong>雙實作規劃器</strong>，支援自訂欄位與 AI 輔助生成高質感交付圖表。
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+                        <a href="#sec-cjm-studio" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#12231E] text-white text-xs sm:text-sm font-bold hover:bg-[#1E3830] shadow-sm transition">
+                            <span>🧭 啟動顧客旅程實作器</span>
+                        </a>
+                        <a href="#sec-sb-studio" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1A5341] text-white text-xs sm:text-sm font-bold hover:bg-[#144032] shadow-sm transition">
+                            <span>🏗️ 啟動服務藍圖實作器</span>
+                        </a>
+                        <a href="#sec-flow" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white text-[#12231E] border border-[#D8D4C9] text-xs sm:text-sm font-bold hover:bg-[#EFECE4] transition">
+                            <span>🔍 檢視放大版架構流程</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="dark-card rounded-3xl p-6 shadow-xl border border-[#243B34] space-y-4">
+                        <div class="flex items-center justify-between border-b border-[#243B34] pb-3.5">
+                            <div>
+                                <div class="text-[10px] font-bold tracking-widest text-[#94ACA3] uppercase">SIX ARCHITECTURE PILLARS</div>
+                                <div class="text-base sm:text-lg font-bold text-white mt-0.5">顧客旅程與服務藍圖六大模組</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-[#CBE857] text-[#12231E] text-xs font-extrabold" id="progress-pill">2/6 實作就緒</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-xs">
+                            <a href="#sec-matrix" class="flex items-center justify-between p-3 rounded-xl bg-[#192F29] hover:bg-[#213D35] border border-[#28443C] transition">
+                                <div>
+                                    <div class="font-bold text-white"><span class="text-[#CBE857] mr-1.5">01</span>四大流程與體驗工具邊界矩陣</div>
+                                    <div class="text-[#94ACA3] text-[11px] mt-0.5">漏斗 × 旅程地圖 × 服務藍圖 × BPMN 2.0 治理分工</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-[#CBE857] text-[#12231E] font-bold shrink-0">✓ 基準</span>
+                            </a>
+
+                            <a href="#sec-cjm-studio" class="flex items-center justify-between p-3 rounded-xl bg-[#192F29] hover:bg-[#213D35] border border-[#CBE857]/40 transition">
+                                <div>
+                                    <div class="font-bold text-white"><span class="text-[#CBE857] mr-1.5">02</span>實作模組 A：顧客旅程地圖規劃器</div>
+                                    <div class="text-[#94ACA3] text-[11px] mt-0.5">Zone A 人物誌 × Zone B 情緒曲線 × Zone C 權責指標</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-[#CBE857] text-[#12231E] font-bold shrink-0">實作 →</span>
+                            </a>
+
+                            <a href="#sec-sb-studio" class="flex items-center justify-between p-3 rounded-xl bg-[#192F29] hover:bg-[#213D35] border border-[#CBE857]/40 transition">
+                                <div>
+                                    <div class="font-bold text-white"><span class="text-[#CBE857] mr-1.5">03</span>實作模組 B：五層服務藍圖產生器</div>
+                                    <div class="text-[#94ACA3] text-[11px] mt-0.5">可視線 × 互動線 × 隱藏文件步驟與 SLA/OLA 規格</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-[#CBE857] text-[#12231E] font-bold shrink-0">實作 →</span>
+                            </a>
+
+                            <a href="#sec-flow" class="flex items-center justify-between p-3 rounded-xl bg-[#192F29] hover:bg-[#213D35] border border-[#28443C] transition">
+                                <div>
+                                    <div class="font-bold text-white"><span class="text-[#CBE857] mr-1.5">04</span>五階段工程落地流程與六大反模式</div>
+                                    <div class="text-[#94ACA3] text-[11px] mt-0.5">支援無段放大檢視之端到端 JourneyOps 實施路線圖</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-[#26423A] text-[#CBE857] font-bold shrink-0">研讀 →</span>
+                            </a>
+
+                            <a href="#sec-cases" class="flex items-center justify-between p-3 rounded-xl bg-[#192F29] hover:bg-[#213D35] border border-[#28443C] transition">
+                                <div>
+                                    <div class="font-bold text-white"><span class="text-[#CBE857] mr-1.5">05</span>跨產業量化實證與重前台輕後台警示</div>
+                                    <div class="text-[#94ACA3] text-[11px] mt-0.5">星展銀行 DBS、ARAMARK、THE BODY SHOP 台灣案例</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-[#26423A] text-[#CBE857] font-bold shrink-0">研讀 →</span>
+                            </a>
+
+                            <a href="#sec-ai" class="flex items-center justify-between p-3 rounded-xl bg-[#192F29] hover:bg-[#213D35] border border-[#28443C] transition">
+                                <div>
+                                    <div class="font-bold text-white"><span class="text-[#CBE857] mr-1.5">06</span>2025–2026 代理型 AI 藍圖與治理模擬</div>
+                                    <div class="text-[#94ACA3] text-[11px] mt-0.5">OODA 認知迴路泳道 × 人類在迴路中／上／外決策器</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-[#26423A] text-[#CBE857] font-bold shrink-0">模擬 →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-matrix" class="space-y-5 scroll-mt-20">
+                <div>
+                    <div class="text-xs font-extrabold text-[#1A5341] tracking-wider uppercase">SECTION 01 • STRATEGIC ARCHITECTURE & TOOL BOUNDARIES</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#12231E] mt-1">企業四大體驗與流程工具精確分野</h2>
+                    <p class="text-sm text-[#4A5B54] mt-2 leading-relaxed">
+                        高階主管常將行銷漏斗、顧客旅程地圖、服務藍圖與 BPMN 流程圖混為一談。本節提供完整的管理邊界對照表與 NN/g 實務製圖缺口統計，協助組織精準指派旅程負責人（Journey Owner）與服務負責人（Service Owner）。
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E2DFD7] overflow-hidden shadow-xs">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-[#12231E] text-white">
+                                        <th class="p-3 font-bold">比較維度</th>
+                                        <th class="p-3 font-bold">行銷漏斗</th>
+                                        <th class="p-3 font-bold text-[#CBE857]">顧客旅程地圖 (CJM)</th>
+                                        <th class="p-3 font-bold text-amber-300">服務藍圖 (SB)</th>
+                                        <th class="p-3 font-bold">業務流程圖 (BPMN)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#EAE8E1]">
+                                    <tr>
+                                        <td class="p-3 font-bold bg-[#F7F6F2] text-[#12231E]">核心視角</td>
+                                        <td class="p-3 text-slate-600">企業銷售管道（由內而外）</td>
+                                        <td class="p-3 font-semibold text-[#1A5341] bg-emerald-50/40">單一顧客體驗（由外而內）</td>
+                                        <td class="p-3 font-semibold text-amber-900 bg-amber-50/40">雙邊對接（體驗＋營運交付）</td>
+                                        <td class="p-3 text-slate-600">純組織內部執行（由內而外）</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold bg-[#F7F6F2] text-[#12231E]">結構形態</td>
+                                        <td class="p-3 text-slate-600">線性收斂，終止於購買</td>
+                                        <td class="p-3 text-slate-800 bg-emerald-50/40">循環階段（含購後），Zone A/B/C</td>
+                                        <td class="p-3 text-slate-800 bg-amber-50/40">5 層水平泳道與可視線</td>
+                                        <td class="p-3 text-slate-600">高度形式化任務、閘道、事件</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold bg-[#F7F6F2] text-[#12231E]">情感與後台</td>
+                                        <td class="p-3 text-slate-600">無情感／無後台</td>
+                                        <td class="p-3 text-slate-800 bg-emerald-50/40"><strong>情感為核心</strong>；不含可視線下</td>
+                                        <td class="p-3 text-slate-800 bg-amber-50/40">選配情感；<strong>後台系統為核心</strong></td>
+                                        <td class="p-3 text-slate-600">無情感；<strong>極高系統邏輯深度</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold bg-[#F7F6F2] text-[#12231E]">治理負責人</td>
+                                        <td class="p-3 text-slate-600">行銷或營收團隊</td>
+                                        <td class="p-3 font-bold text-[#1A5341] bg-emerald-50/40">旅程負責人 (Journey Owner)</td>
+                                        <td class="p-3 font-bold text-amber-900 bg-amber-50/40">服務負責人 (Service Owner)</td>
+                                        <td class="p-3 text-slate-600">流程負責人 (Process Owner)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold bg-[#F7F6F2] text-[#12231E]">關鍵指標</td>
+                                        <td class="p-3 text-slate-600">轉換率 (CVR)、階段流失</td>
+                                        <td class="p-3 text-slate-800 bg-emerald-50/40">CES 費力度、CSAT、完成率</td>
+                                        <td class="p-3 text-slate-800 bg-amber-50/40">Cost-to-Serve、SLA/OLA</td>
+                                        <td class="p-3 text-slate-600">週期時間、直通率 (FPY)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-[#1A5341]">NN/g UX 實務研究統計</div>
+                            <h3 class="text-base font-bold text-[#12231E] mt-0.5">顧客旅程製圖效益與「淪為壁紙」缺口</h3>
+                            <p class="text-xs text-slate-500 mt-1">82% 團隊肯定共識價值，但近半數因省略 Zone C 權責與指標而無法落地。</p>
+                        </div>
+                        <div class="chart-container mt-2">
+                            <canvas id="nngGapChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-cjm-studio" class="space-y-6 scroll-mt-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CBE857] text-[#12231E] text-xs font-extrabold mb-2">
+                            <span>HANDS-ON STUDIO 01 • 顧客旅程地圖實作規劃器</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#12231E]">建立高質感顧客旅程地圖 (CJM Builder)</h2>
+                        <p class="text-sm text-[#4A5B54] mt-1">
+                            依據 NN/g 三區標準架構設計。在左側輸入人物誌與各階段體驗欄位（或使用 Gemini API 一鍵生成），右側將即時繪製平滑情緒曲線與三區交付成果圖表。
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 no-print">
+                        <button type="button" id="cjm-ai-gen" class="px-3.5 py-2 rounded-xl bg-[#12231E] text-[#CBE857] text-xs font-bold hover:bg-[#1D352E] transition cursor-pointer">
+                            ✨ AI 智慧生成草稿
+                        </button>
+                        <button type="button" id="cjm-load-sample" class="px-3.5 py-2 rounded-xl bg-white border border-[#D8D4C9] text-[#12231E] text-xs font-bold hover:bg-[#EFECE4] transition cursor-pointer">
+                            載入 OMO 零售範例
+                        </button>
+                        <button type="button" id="cjm-print-btn" class="px-3.5 py-2 rounded-xl bg-[#1A5341] text-white text-xs font-bold hover:bg-[#144032] transition cursor-pointer">
+                            🖨️ 列印 / 存為 PDF 簡報
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs space-y-4 no-print">
+                        <div class="border-b border-[#EAE8E1] pb-3">
+                            <h3 class="text-sm font-extrabold text-[#12231E]">1. Zone A：視角約束設定 (The Lens)</h3>
+                        </div>
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <label class="block font-bold text-[#2D3E38] mb-1">專案／旅程名稱</label>
+                                <input type="text" id="cjm-title-input" class="w-full rounded-lg border border-[#D8D4C9] px-3 py-2 font-medium focus:outline-none focus:border-[#1A5341]" value="全通路美妝會員首購與回購體驗旅程">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block font-bold text-[#2D3E38] mb-1">目標人物誌 (Persona)</label>
+                                    <input type="text" id="cjm-persona-input" class="w-full rounded-lg border border-[#D8D4C9] px-3 py-2 font-medium focus:outline-none focus:border-[#1A5341]" value="32歲重視成分的上班族林小姐">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-[#2D3E38] mb-1">情境與核心目標</label>
+                                    <input type="text" id="cjm-goal-input" class="w-full rounded-lg border border-[#D8D4C9] px-3 py-2 font-medium focus:outline-none focus:border-[#1A5341]" value="換季敏弱肌尋找無負擔保養並累積會員優惠">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-b border-[#EAE8E1] py-3 flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-[#12231E]">2. 新增／編輯旅程階段 (建議 4–6 階段)</h3>
+                            <button type="button" id="cjm-add-stage" class="px-2.5 py-1 rounded-lg bg-[#CBE857] text-[#12231E] text-xs font-extrabold hover:brightness-95 cursor-pointer">
+                                + 新增階段
+                            </button>
+                        </div>
+
+                        <div id="cjm-stage-forms" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#12231E] shadow-md space-y-6" id="cjm-canvas-board">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2DFD7] pb-4">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#12231E] text-[#CBE857] text-[10px] font-bold tracking-wider uppercase mb-1">
+                                    CUSTOMER JOURNEY MAP • 顧客旅程規劃藍圖
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-[#12231E]" id="cjm-render-title">全通路美妝會員首購與回購體驗旅程</h3>
+                            </div>
+                            <div class="bg-[#F7F6F2] px-3.5 py-2 rounded-xl border border-[#E2DFD7] text-xs space-y-0.5 shrink-0">
+                                <div><span class="font-bold text-[#1A5341]">人物誌：</span><span id="cjm-render-persona">32歲重視成分的上班族林小姐</span></div>
+                                <div><span class="font-bold text-[#1A5341]">核心目標：</span><span id="cjm-render-goal">換季敏弱肌尋找無負擔保養並累積會員優惠</span></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#F7F6F2] rounded-2xl p-4 border border-[#E2DFD7]">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-extrabold text-[#12231E]">Zone B：顧客情緒起伏曲線 (Emotion Curve: -2 極度挫折 ~ +2 高度愉悅)</span>
+                                <span class="text-[11px] font-semibold text-[#4C635A]" id="cjm-avg-score">平均體驗情緒：+0.4</span>
+                            </div>
+                            <div class="cjm-chart-container">
+                                <canvas id="cjmEmotionChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <div id="cjm-stages-render" class="grid gap-3 min-w-[680px]">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-sb-studio" class="space-y-6 scroll-mt-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#12231E] text-[#CBE857] text-xs font-extrabold mb-2">
+                            <span>HANDS-ON STUDIO 02 • 五層服務藍圖實作規劃器</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#12231E]">建立營運交付服務藍圖 (Service Blueprint Builder)</h2>
+                        <p class="text-sm text-[#4A5B54] mt-1">
+                            將上方顧客行動垂直對接至前台互動、可視線以下後台作業與支援系統。可自由輸入各泳道節點、標記隱藏人工交接風險（⚠）與 SLA/OLA 時間指標。
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 no-print">
+                        <button type="button" id="sb-ai-gen" class="px-3.5 py-2 rounded-xl bg-[#12231E] text-[#CBE857] text-xs font-bold hover:bg-[#1D352E] transition cursor-pointer">
+                            ✨ AI 由旅程轉譯藍圖
+                        </button>
+                        <button type="button" id="sb-load-sample" class="px-3.5 py-2 rounded-xl bg-white border border-[#D8D4C9] text-[#12231E] text-xs font-bold hover:bg-[#EFECE4] transition cursor-pointer">
+                            載入車險理賠標準範例
+                        </button>
+                        <button type="button" id="sb-add-col" class="px-3.5 py-2 rounded-xl bg-[#CBE857] text-[#12231E] text-xs font-extrabold hover:brightness-95 transition cursor-pointer">
+                            + 新增藍圖階段欄
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs space-y-4 no-print">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EAE8E1] pb-3">
+                        <div class="flex-1">
+                            <label class="block text-xs font-bold text-[#2D3E38] mb-1">服務藍圖標題與服務負責人 (Service Owner)</label>
+                            <input type="text" id="sb-title-input" class="w-full rounded-lg border border-[#D8D4C9] px-3 py-2 text-xs sm:text-sm font-bold text-[#12231E] focus:outline-none focus:border-[#1A5341]" value="汽車保險理賠端到端服務交付藍圖 (To-Be 平行重構版)">
+                        </div>
+                        <div class="text-xs text-[#4C635A] bg-[#F7F6F2] p-2.5 rounded-xl border border-[#E2DFD7]">
+                            <strong>提示：</strong>在後台欄位輸入 <code class="bg-rose-100 text-rose-800 px-1 rounded">⚠</code> 可自動標記為「隱藏人工交接／瓶頸警示」。
+                        </div>
+                    </div>
+
+                    <div id="sb-editor-tabs" class="flex flex-wrap gap-1.5">
+                    </div>
+                    <div id="sb-editor-panel" class="bg-[#F7F6F2] p-4 rounded-xl border border-[#E2DFD7]">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-[#1A5341] shadow-md space-y-4" id="sb-canvas-board">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E2DFD7] pb-4">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#1A5341] text-white text-[10px] font-bold tracking-wider uppercase mb-1">
+                                SERVICE BLUEPRINT • 五層泳道與結構分界線視圖
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-[#12231E]" id="sb-render-title">汽車保險理賠端到端服務交付藍圖 (To-Be 平行重構版)</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-[11px] font-bold">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 border border-amber-300">--- 可視線 Line of Visibility ---</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">⚠ 失敗點 / 隱藏交接</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto pb-2">
+                        <div id="sb-matrix-render" class="min-w-[820px] border border-[#D8D4C9] rounded-2xl overflow-hidden">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-flow" class="space-y-5 scroll-mt-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-extrabold text-[#1A5341] tracking-wider uppercase">SECTION 04 • SCALABLE IMPLEMENTATION FLOW & ANTI-PATTERNS</div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#12231E] mt-1">五階段工程落地流程圖（支援無段縮放檢視）</h2>
+                        <p class="text-sm text-[#4A5B54] mt-1">
+                            解決大型流程圖字體過小問題，您可透過右上角縮放控制按鈕放大檢視各階段輸入物、交接六參數與 JourneyOps 治理鐵三角。
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-[#D8D4C9] shadow-2xs no-print">
+                        <span class="text-xs font-bold text-[#4C635A] px-2">流程圖縮放：</span>
+                        <button type="button" id="zoom-out" class="px-2.5 py-1 rounded-lg bg-[#F7F6F2] hover:bg-[#EAE8E1] text-xs font-extrabold text-[#12231E] cursor-pointer">－ 縮小</button>
+                        <span id="zoom-label" class="text-xs font-mono font-bold text-[#1A5341] px-2">100%</span>
+                        <button type="button" id="zoom-in" class="px-2.5 py-1 rounded-lg bg-[#12231E] text-[#CBE857] text-xs font-extrabold hover:bg-[#1E3830] cursor-pointer">＋ 放大</button>
+                        <button type="button" id="zoom-reset" class="px-2 py-1 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer">重置</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-[#E2DFD7] overflow-auto max-h-[560px] shadow-xs">
+                    <div id="scalable-flow-canvas" class="zoom-stage min-w-[920px] space-y-4">
+                        <div class="grid grid-cols-5 gap-3">
+                            <div class="rounded-2xl bg-[#12231E] text-white p-4 border-t-4 border-[#CBE857] space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 rounded bg-[#CBE857] text-[#12231E] text-[10px] font-extrabold">STAGE 01</span>
+                                    <span class="text-xs text-[#94ACA3] font-mono">Week 1</span>
+                                </div>
+                                <h3 class="text-sm font-extrabold text-white">範疇收斂與商業價值樹</h3>
+                                <ul class="text-xs text-[#D3DDD9] space-y-1.5 list-disc pl-4 leading-relaxed">
+                                    <li>依頻率×痛點×價值挑選 Top 5 旅程</li>
+                                    <li>錨定放棄率、FCR 與 Cost-to-Serve</li>
+                                    <li><strong>硬性紀律：</strong>單一人物誌、單一情境、8–12 步驟</li>
+                                </ul>
+                            </div>
+
+                            <div class="rounded-2xl bg-[#F7F6F2] text-[#12231E] p-4 border border-[#D8D4C9] border-t-4 border-[#1A5341] space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 rounded bg-[#1A5341] text-white text-[10px] font-extrabold">STAGE 02</span>
+                                    <span class="text-xs text-[#4C635A] font-mono">Week 2–3</span>
+                                </div>
+                                <h3 class="text-sm font-extrabold">雙軌實證與員工認知地圖</h3>
+                                <ul class="text-xs text-[#3D4D47] space-y-1.5 list-disc pl-4 leading-relaxed">
+                                    <li>顧客端納入「中途流失者」訪談</li>
+                                    <li>內部端採用跟訪與<strong>認知地圖訪談</strong></li>
+                                    <li>揭露佔工時 20%–40% 的隱藏人工搬運</li>
+                                </ul>
+                            </div>
+
+                            <div class="rounded-2xl bg-[#F7F6F2] text-[#12231E] p-4 border border-[#D8D4C9] border-t-4 border-[#1A5341] space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 rounded bg-[#1A5341] text-white text-[10px] font-extrabold">STAGE 03</span>
+                                    <span class="text-xs text-[#4C635A] font-mono">Week 4</span>
+                                </div>
+                                <h3 class="text-sm font-extrabold">低保真跨職能現況共創</h3>
+                                <ul class="text-xs text-[#3D4D47] space-y-1.5 list-disc pl-4 leading-relaxed">
+                                    <li>召集 CX、產品、營運、法遵、IT 共創</li>
+                                    <li>堅持便利貼低保真快速驗證假設</li>
+                                    <li>區分<strong>實際作業時間 (Touch)</strong> 與 <strong>等待時間 (Wait)</strong></li>
+                                </ul>
+                            </div>
+
+                            <div class="rounded-2xl bg-[#FFFDF7] text-[#12231E] p-4 border border-[#F3D999] border-t-4 border-amber-500 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-extrabold">STAGE 04</span>
+                                    <span class="text-xs text-amber-800 font-mono">Week 5</span>
+                                </div>
+                                <h3 class="text-sm font-extrabold">未來態交接工程與 SLA/OLA</h3>
+                                <ul class="text-xs text-[#3D4D47] space-y-1.5 list-disc pl-4 leading-relaxed">
+                                    <li>同步更新 RACI 權責矩陣（禁止寫部門統稱）</li>
+                                    <li>定義交接六參數與 OLA 逾時升級路徑</li>
+                                    <li>設計缺件、防詐與系統當機之例外退路</li>
+                                </ul>
+                            </div>
+
+                            <div class="rounded-2xl bg-[#12231E] text-white p-4 border-t-4 border-[#CBE857] space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2 py-0.5 rounded bg-[#CBE857] text-[#12231E] text-[10px] font-extrabold">STAGE 05</span>
+                                    <span class="text-xs text-[#94ACA3] font-mono">Ongoing</span>
+                                </div>
+                                <h3 class="text-sm font-extrabold">技術轉譯與 JourneyOps</h3>
+                                <ul class="text-xs text-[#D3DDD9] space-y-1.5 list-disc pl-4 leading-relaxed">
+                                    <li>向下轉譯為 BPMN 2.0 工程規格</li>
+                                    <li>治理鐵三角共管聯合待辦清單與計分板</li>
+                                    <li>知識庫 90 天檢視與重大異常後即時更新</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-[#EAE8E1] p-3.5 flex items-center justify-between text-xs font-bold text-[#12231E]">
+                            <span>治理鐵三角閉環：Service Owner（服務可用度與成本）</span>
+                            <span>⇄</span>
+                            <span>Journey Owner（顧客費力度 CES 與滿意度）</span>
+                            <span>⇄</span>
+                            <span>Process Owner（週期時間與直通率 FPY）</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-cases" class="space-y-5 scroll-mt-20">
+                <div>
+                    <div class="text-xs font-extrabold text-[#1A5341] tracking-wider uppercase">SECTION 05 • CROSS-INDUSTRY EMPIRICAL EVIDENCE</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#12231E] mt-1">跨產業實證量化成果與「重前台、輕後台」警示</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs space-y-2.5">
+                            <div class="text-[11px] font-extrabold text-[#1A5341]">金融服務業 • 新加坡星展銀行 (DBS)</div>
+                            <h3 class="text-base font-extrabold text-[#12231E]">年省 2.5 億顧客小時 × 資本罰款教訓</h3>
+                            <p class="text-xs text-[#3D4D47] leading-relaxed">
+                                建立 60+ 條跨職能旅程涵蓋逾 60% 營收，數位客群貢獻 68% 提列前獲利。但 2022–2023 年因簡訊防詐與備援設定缺口遭 MAS 重罰 16 億新幣資本計提，印證藍圖底層支援系統韌性不可偏廢。
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs space-y-2.5">
+                            <div class="text-[11px] font-extrabold text-[#1A5341]">台灣全通路零售 (OMO) • THE BODY SHOP</div>
+                            <h3 class="text-base font-extrabold text-[#12231E]">半年新增 1.5 萬綁定會員並導流 40+ 門市</h3>
+                            <p class="text-xs text-[#3D4D47] leading-relaxed">
+                                底層串接 POS 與會員庫，後台以 MAAC 自動貼標分眾，並透過 CAAC 將高潛力對話轉接實體門市專員。LINE 封鎖率維持 5% 以下，成功解決線上線下價格與庫存斷點。
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs space-y-2.5">
+                            <div class="text-[11px] font-extrabold text-[#1A5341]">休閒旅宿與平台 • ARAMARK & Airbnb</div>
+                            <h3 class="text-base font-extrabold text-[#12231E]">投訴減少 50% × 重複預訂率提升 12%</h3>
+                            <p class="text-xs text-[#3D4D47] leading-relaxed">
+                                ARAMARK 修正船屋入住藍圖失敗點後大幅降低客訴；Airbnb 透過分鏡確立行動裝置為串連實體住宿的核心橋樑，並以「預期準確度比率」克服文化評分落差。
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs space-y-2.5">
+                            <div class="text-[11px] font-extrabold text-[#1A5341]">醫療健康體系 • MRI 預約與英國 NHS</div>
+                            <h3 class="text-base font-extrabold text-[#12231E]">消除等待不確定性與 20+ 醫療系統整合</h3>
+                            <p class="text-xs text-[#3D4D47] leading-relaxed">
+                                MRI 藍圖揭示「等待的不確定性比延遲本身更令病患焦慮」；英國 NHS 運用服務藍圖作為橫跨執行長與工程師的共同語言，整合逾 20 個獨立醫療組織的 IT 系統。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs">
+                        <h3 class="text-base font-bold text-[#12231E] mb-1">跨產業關鍵轉型指標量化對照 (%)</h3>
+                        <p class="text-xs text-slate-500 mb-3">前後台藍圖對齊所達成之代表性營運與體驗改善數據。</p>
+                        <div class="chart-container">
+                            <canvas id="caseImpactChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-ai" class="space-y-5 scroll-mt-20">
+                <div>
+                    <div class="text-xs font-extrabold text-amber-800 tracking-wider uppercase">SECTION 06 • 2025–2026 AGENTIC AI GOVERNANCE</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#12231E] mt-1">代理型 AI 時代的 OODA 泳道與人機權限治理模擬器</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-[#E2DFD7] shadow-xs space-y-3">
+                        <h3 class="text-base font-extrabold text-[#12231E]">拆解演算法黑盒子：AI 代理四階認知泳道 (OODA)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D4C9]">
+                                <div class="font-extrabold text-[#1A5341] mb-1">1. 觀察 (Observe)</div>
+                                <p class="text-[#3D4D47] leading-relaxed">蒐集即時對話輸入、多模態影像與外部 API 狀態，取代被動表單接收。</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D4C9]">
+                                <div class="font-extrabold text-[#1A5341] mb-1">2. 定向 (Orient)</div>
+                                <p class="text-[#3D4D47] leading-relaxed">綜合上下文、檢索向量記憶庫（RAG）並核對企業合規政策，理解真實意圖。</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-[#FFFDF7] border border-[#F3D999]">
+                                <div class="font-extrabold text-amber-900 mb-1">3. 決策 (Decide)</div>
+                                <p class="text-[#3D4D47] leading-relaxed">動態規劃工具呼叫順序，評估風險信心分數並判斷是否觸發人工接手閾值。</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-[#12231E] text-white">
+                                <div class="font-extrabold text-[#CBE857] mb-1">4. 行動 (Act)</div>
+                                <p class="text-[#D3DDD9] leading-relaxed">呼叫外部 API（退款、改期）、寫入資料庫或生成個人化自然語言回應。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 dark-card rounded-2xl p-6 shadow-md space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded bg-[#CBE857] text-[#12231E] text-xs font-extrabold">Spillers 2026 治理決策器</span>
+                            <span class="text-xs text-[#94ACA3]">防範自動化工作轉移效應</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">配置「人類在迴路中／上／外」控制權限</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label for="sim-cost" class="block font-bold text-[#CBE857] mb-1">錯誤代價與不可逆性</label>
+                                <select id="sim-cost" class="w-full rounded-xl bg-[#192F29] border border-[#2C4C43] text-white px-3 py-2.5 font-semibold focus:outline-none">
+                                    <option value="high" selected>高代價 / 涉及財務法遵或不可逆</option>
+                                    <option value="low">低代價 / 易於撤銷復原</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="sim-value" class="block font-bold text-[#CBE857] mb-1">人類不可取代之附加價值</label>
+                                <select id="sim-value" class="w-full rounded-xl bg-[#192F29] border border-[#2C4C43] text-white px-3 py-2.5 font-semibold focus:outline-none">
+                                    <option value="high" selected>高（需外部脈絡、裁量或同理溝通）</option>
+                                    <option value="low">低（高交易量標準比對，人工易成橡皮圖章）</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="sim-output" class="p-4 rounded-xl bg-[#192F29] border-l-4 border-[#CBE857] text-xs space-y-1.5">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-tony-bio" class="scroll-mt-20">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#12231E] shadow-md space-y-6">
+                    <div class="flex flex-col md:flex-row items-start md:items-center gap-6 border-b border-[#E2DFD7] pb-6">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027" alt="TONY 楊文澤 老師" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-[#1A5341] shadow-md shrink-0">
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#CBE857] text-[#12231E] text-xs font-extrabold">
+                                <span>PLATFORM CREATOR & ADVISOR • 平台創作者簡介</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#12231E]">TONY 楊文澤 老師</h2>
+                            <div class="flex flex-wrap gap-2 text-xs font-bold text-[#1A5341]">
+                                <span class="px-3 py-1 rounded-lg bg-[#F7F6F2] border border-[#D8D4C9]">資深數位行銷科技顧問</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#F7F6F2] border border-[#D8D4C9]">生成式 AI 創作者</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#F7F6F2] border border-[#D8D4C9]">創業導師</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
+                        <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#E2DFD7] space-y-2">
+                            <h3 class="text-sm font-extrabold text-[#1A5341] border-b border-[#D8D4C9] pb-1.5">現職 Current</h3>
+                            <ul class="space-y-1.5 text-[#12231E] font-medium leading-relaxed">
+                                <li>▪ 龍華科大 數位行銷講師</li>
+                                <li>▪ 智策慧 品牌行銷科技顧問</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#E2DFD7] space-y-2">
+                            <h3 class="text-sm font-extrabold text-[#1A5341] border-b border-[#D8D4C9] pb-1.5">經歷 Experience</h3>
+                            <ul class="space-y-1.5 text-[#12231E] font-medium leading-relaxed">
+                                <li>▪ 脈動心聯股份有限公司 創辦人暨執行長</li>
+                                <li>- 宏碁集團建碁 AOPEN 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</li>
+                                <li>- 台灣數位看板多媒體聯盟 (DSMA) 副會長</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#F7F6F2] border border-[#E2DFD7] space-y-2">
+                            <h3 class="text-sm font-extrabold text-[#1A5341] border-b border-[#D8D4C9] pb-1.5">學歷 Education</h3>
+                            <ul class="space-y-1.5 text-[#12231E] font-medium leading-relaxed">
+                                <li>- 台大 EMBA 商學組</li>
+                                <li>- 美國 Arizona State University 互動多媒體設計</li>
+                                <li>▪ 北科大 工業設計</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#12231E] text-white space-y-2">
+                            <h3 class="text-sm font-extrabold text-[#CBE857] border-b border-[#28443C] pb-1.5">專家授課經歷</h3>
+                            <ul class="space-y-1.5 text-[#D3DDD9] leading-relaxed">
+                                <li>▪ CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師</li>
+                                <li>- 台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師</li>
+                                <li>- 2021 MarTech 行銷科技行銷長認證班 講師</li>
+                                <li>- 2021/2024/2025 T大使與產業尖兵 講師</li>
+                                <li>- 2025-2026 新光人壽 AI 工具應用/AI指導員 企業內訓講師</li>
+                                <li>- 2026 英業達 流程改造與AI協作 企業內訓講師</li>
+                                <li>- 2026 聯經數位/阿聰師/六角國際 AI商業應用 企業內訓講師</li>
+                                <li>- 2026 國軍軍官管理課程 培訓講師</li>
+                                <li>- 2026 公寓大廈管理商業同業公會 AI產業應用 企業講師</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-[#E2DFD7] text-center text-xs text-[#4C635A]">
+            © 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.
+        </footer>
+
+        <button type="button" id="floating-ai-btn" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#12231E] text-white shadow-xl border border-[#2C4C43] hover:bg-[#1C352E] transition cursor-pointer no-print">
+            <span class="w-7 h-7 rounded-full bg-[#1A5341] border border-[#CBE857] text-[#CBE857] flex items-center justify-center font-extrabold text-xs">AI</span>
+            <div class="text-left">
+                <div class="text-xs font-extrabold leading-tight">CX 藍圖 AI 顧問</div>
+                <div class="text-[10px] text-[#CBE857]" id="floating-ai-sub">點擊輸入 API Key 啟用</div>
+            </div>
+        </button>
+
+        <div id="api-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-[#12231E] shadow-2xl space-y-4">
+                <div class="flex items-center justify-between border-b border-[#EAE8E1] pb-3">
+                    <h3 class="text-lg font-extrabold text-[#12231E]">🔑 設定您的 Gemini API Key</h3>
+                    <button type="button" id="close-api-modal" class="text-slate-400 hover:text-slate-800 font-bold text-lg cursor-pointer">✕</button>
+                </div>
+                <p class="text-xs text-[#4A5B54] leading-relaxed">
+                    您的 API Key 僅儲存於瀏覽器本地端（<code class="bg-[#F7F6F2] px-1 rounded">localStorage</code>），直接與 Google Gemini API 通訊，絕不經過任何第三方伺服器。設定後即可在<strong>顧客旅程實作器</strong>、<strong>服務藍圖實作器</strong>與<strong>管理者 AI 營運報告</strong>中一鍵生成完整內容。
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-[#12231E] mb-1">Google Gemini API Key</label>
+                    <input type="password" id="gemini-key-input" placeholder="AIzaSy..." class="w-full rounded-xl border border-[#D8D4C9] px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-[#1A5341]">
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" id="clear-api-key" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-700 hover:bg-rose-50 cursor-pointer">清除金鑰</button>
+                    <button type="button" id="save-api-key" class="px-5 py-2 rounded-xl bg-[#12231E] text-[#CBE857] text-xs font-extrabold hover:bg-[#1E3830] cursor-pointer">儲存並啟用 AI</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="data-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+            <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-[#12231E] shadow-2xl space-y-4">
+                <div class="flex items-center justify-between border-b border-[#EAE8E1] pb-3">
+                    <h3 class="text-lg font-extrabold text-[#12231E]">💾 專案資料匯出與 Firebase 串接結構</h3>
+                    <button type="button" id="close-data-modal" class="text-slate-400 hover:text-slate-800 font-bold text-lg cursor-pointer">✕</button>
+                </div>
+                <p class="text-xs text-[#4A5B54] leading-relaxed">
+                    目前您的顧客旅程與服務藍圖已自動同步至瀏覽器本地儲存。您可下載標準化 JSON 結構（可直接寫入 Firestore 集合 <code class="bg-[#F7F6F2] px-1 rounded">cx_blueprints/{docId}</code>），或貼上先前備份的 JSON 還原專案。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="download-json-btn" class="px-4 py-2 rounded-xl bg-[#1A5341] text-white text-xs font-bold hover:bg-[#144032] cursor-pointer">
+                        ⬇ 下載完整專案 JSON 檔案
+                    </button>
+                    <button type="button" id="copy-json-btn" class="px-4 py-2 rounded-xl bg-[#CBE857] text-[#12231E] text-xs font-extrabold hover:brightness-95 cursor-pointer">
+                        📋 複製 Firestore JSON 結構
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#12231E] mb-1">JSON 預覽與匯入區</label>
+                    <textarea id="json-io-area" rows="7" class="w-full rounded-xl border border-[#D8D4C9] p-3 text-[11px] font-mono bg-[#F7F6F2] focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" id="import-json-btn" class="px-4 py-2 rounded-xl bg-[#12231E] text-white text-xs font-bold hover:bg-[#1E3830] cursor-pointer">
+                        ⬆ 從上方 JSON 還原至畫面
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            sendEmailVerification,
+            sendPasswordResetEmail,
+            signInWithPopup,
+            GoogleAuthProvider,
+            onAuthStateChanged,
+            signOut,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            collection,
+            getDocs,
+            addDoc,
+            query,
+            orderBy,
+            serverTimestamp,
+            increment
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC-Oi_mdDhFoJr1xcgKBh361cRLBJMfbgs",
+            authDomain: "k51-cx-sb-planner.firebaseapp.com",
+            projectId: "k51-cx-sb-planner",
+            storageBucket: "k51-cx-sb-planner.firebasestorage.app",
+            messagingSenderId: "236239872076",
+            appId: "1:236239872076:web:7d565ce8b400d3db1914e9",
+            measurementId: "G-XH51CWXFPP"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+        const CREATOR_EMAIL = "mindnodeai@gmail.com";
+
+        let currentUserProfile = null;
+        let cachedAllUsers = [];
+        let chartsInitialized = false;
+
+        const authGateScreen = document.getElementById("auth-gate-screen");
+        const mainAppWrapper = document.getElementById("main-app-wrapper");
+        const feedbackBox = document.getElementById("auth-feedback-box");
+
+        function showAuthFeedback(msg, type = "info") {
+            feedbackBox.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-300", "bg-rose-50", "text-rose-800", "border-rose-300", "bg-amber-50", "text-amber-900", "border-amber-300", "border");
+            feedbackBox.classList.add("border");
+            if (type === "success") {
+                feedbackBox.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-300");
+            } else if (type === "error") {
+                feedbackBox.classList.add("bg-rose-50", "text-rose-800", "border-rose-300");
+            } else {
+                feedbackBox.classList.add("bg-amber-50", "text-amber-900", "border-amber-300");
+            }
+            feedbackBox.innerHTML = msg;
+        }
+
+        document.querySelectorAll(".toggle-pwd-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const input = document.getElementById(btn.dataset.target);
+                if (input.type === "password") {
+                    input.type = "text";
+                    btn.textContent = "🙈";
+                } else {
+                    input.type = "password";
+                    btn.textContent = "👁️";
+                }
+            });
+        });
+
+        const tabLoginBtn = document.getElementById("tab-login-btn");
+        const tabRegisterBtn = document.getElementById("tab-register-btn");
+        const loginForm = document.getElementById("login-form");
+        const registerForm = document.getElementById("register-form");
+
+        tabLoginBtn.addEventListener("click", () => {
+            tabLoginBtn.className = "flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold bg-[#12231E] text-[#CBE857] transition cursor-pointer";
+            tabRegisterBtn.className = "flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold text-[#3D4D47] hover:text-[#12231E] transition cursor-pointer";
+            loginForm.classList.remove("hidden");
+            registerForm.classList.add("hidden");
+            feedbackBox.classList.add("hidden");
+        });
+
+        tabRegisterBtn.addEventListener("click", () => {
+            tabRegisterBtn.className = "flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold bg-[#12231E] text-[#CBE857] transition cursor-pointer";
+            tabLoginBtn.className = "flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold text-[#3D4D47] hover:text-[#12231E] transition cursor-pointer";
+            registerForm.classList.remove("hidden");
+            loginForm.classList.add("hidden");
+            feedbackBox.classList.add("hidden");
+        });
+
+        registerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("reg-submit-btn");
+            const identity = document.querySelector('input[name="reg-identity"]:checked').value;
+            const realName = document.getElementById("reg-name").value.trim();
+            const email = document.getElementById("reg-email").value.trim().toLowerCase();
+            const password = document.getElementById("reg-password").value;
+
+            if (!realName) return showAuthFeedback("請填寫您的真實姓名。", "error");
+
+            try {
+                btn.disabled = true;
+                btn.textContent = "正在建立帳號並發送驗證信...";
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(cred.user, { displayName: realName });
+
+                const isCreator = email === CREATOR_EMAIL;
+                await setDoc(doc(db, "users", cred.user.uid), {
+                    uid: cred.user.uid,
+                    email: email,
+                    realName: realName,
+                    identity: identity,
+                    role: isCreator ? "admin" : "user",
+                    isSystemCreator: isCreator,
+                    loginCount: 0,
+                    createdAt: new Date().toISOString(),
+                    lastLoginAt: null
+                });
+
+                await sendEmailVerification(cred.user);
+                await signOut(auth);
+
+                tabLoginBtn.click();
+                showAuthFeedback(
+                    "✅ <strong>請至信箱點擊驗證</strong>！系統已發送驗證信至 <u>" + email + "</u>。<br>📩 溫馨提醒：註冊確認信有時會跑到<strong>「垃圾郵件匣」</strong>，請記得前往確認唷！",
+                    "success"
+                );
+                registerForm.reset();
+            } catch (err) {
+                let errMsg = err.message;
+                if (err.code === "auth/email-already-in-use") errMsg = "此電子信箱已被註冊，請直接切換至「會員登入」頁籤登入。";
+                if (err.code === "auth/weak-password") errMsg = "密碼強度不足，請設定至少 6 個字元。";
+                showAuthFeedback("❌ 註冊失敗：" + errMsg, "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "送出註冊並發送驗證信";
+            }
+        });
+
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("login-submit-btn");
+            const email = document.getElementById("login-email").value.trim().toLowerCase();
+            const password = document.getElementById("login-password").value;
+
+            try {
+                btn.disabled = true;
+                btn.textContent = "驗證身分中...";
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+
+                if (!cred.user.emailVerified && email !== CREATOR_EMAIL) {
+                    await signOut(auth);
+                    showAuthFeedback(
+                        "⚠️ <strong>信箱尚未完成驗證！</strong>請先至您的電子信箱點擊驗證連結（溫馨提醒：確認信有時會跑到「垃圾郵件匣」，請記得前往確認唷！）。",
+                        "error"
+                    );
+                    return;
+                }
+            } catch (err) {
+                let errMsg = "帳號或密碼錯誤，請重新確認。";
+                if (err.code === "auth/user-not-found") errMsg = "查無此帳號，請先點擊上方「新會員註冊」。";
+                if (err.code === "auth/too-many-requests") errMsg = "嘗試次數過多，請稍後再試或使用「忘記密碼」。";
+                showAuthFeedback("❌ 登入失敗：" + errMsg, "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "登入實戰工作台 →";
+            }
+        });
+
+        document.getElementById("forgot-pwd-btn").addEventListener("click", async () => {
+            const email = document.getElementById("login-email").value.trim();
+            if (!email) {
+                return showAuthFeedback("請先在上方「電子信箱」欄位輸入您的註冊信箱，再點擊忘記密碼。", "error");
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showAuthFeedback(
+                    "🔑 <strong>密碼重設信已發送至 " + email + "</strong>！<br>📩 溫馨提醒：確認信有時會跑到<strong>「垃圾郵件匣」</strong>，請記得前往確認唷！",
+                    "success"
+                );
+            } catch (err) {
+                showAuthFeedback("❌ 無法發送重設信：" + err.message, "error");
+            }
+        });
+
+        document.getElementById("google-login-btn").addEventListener("click", async () => {
+            try {
+                const selectedIdentity = document.querySelector('input[name="google-identity"]:checked').value;
+                sessionStorage.setItem("pending_google_identity", selectedIdentity);
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                showAuthFeedback("❌ Google 登入未完成：" + err.message, "error");
+            }
+        });
+
+        document.getElementById("logout-btn").addEventListener("click", async () => {
+            if (currentUserProfile) {
+                try {
+                    await addDoc(collection(db, "users", currentUserProfile.uid, "history"), {
+                        action: "會員主動登出系統",
+                        timestamp: new Date().toISOString()
+                    });
+                } catch (_) {}
+            }
+            await signOut(auth);
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                currentUserProfile = null;
+                authGateScreen.classList.remove("hidden");
+                mainAppWrapper.classList.add("hidden");
+                return;
+            }
+
+            const email = (user.email || "").toLowerCase();
+            const isGoogle = user.providerData.some(p => p.providerId === "google.com");
+
+            if (!isGoogle && !user.emailVerified && email !== CREATOR_EMAIL) {
+                await signOut(auth);
+                return;
+            }
+
+            const userRef = doc(db, "users", user.uid);
+            const snap = await getDoc(userRef);
+            const isCreator = email === CREATOR_EMAIL;
+            const nowIso = new Date().toISOString();
+
+            if (!snap.exists()) {
+                const fallbackIdentity = sessionStorage.getItem("pending_google_identity") || "TONY老師學員";
+                const newProfile = {
+                    uid: user.uid,
+                    email: email,
+                    realName: user.displayName || email.split("@")[0],
+                    identity: fallbackIdentity,
+                    role: isCreator ? "admin" : "user",
+                    isSystemCreator: isCreator,
+                    loginCount: 1,
+                    createdAt: nowIso,
+                    lastLoginAt: nowIso
+                };
+                await setDoc(userRef, newProfile);
+                currentUserProfile = newProfile;
+            } else {
+                const existing = snap.data();
+                const enforcedRole = isCreator ? "admin" : (existing.role || "user");
+                const updatedCount = (existing.loginCount || 0) + 1;
+                await updateDoc(userRef, {
+                    role: enforcedRole,
+                    isSystemCreator: isCreator,
+                    loginCount: updatedCount,
+                    lastLoginAt: nowIso
+                });
+                currentUserProfile = {
+                    ...existing,
+                    role: enforcedRole,
+                    isSystemCreator: isCreator,
+                    loginCount: updatedCount,
+                    lastLoginAt: nowIso
+                };
+            }
+
+            try {
+                await addDoc(collection(db, "users", user.uid, "history"), {
+                    action: `成功登入工作台（第 ${currentUserProfile.loginCount} 次登入，身分：${currentUserProfile.identity}）`,
+                    timestamp: nowIso
+                });
+            } catch (_) {}
+
+            authGateScreen.classList.add("hidden");
+            mainAppWrapper.classList.remove("hidden");
+
+            document.getElementById("current-user-banner").textContent =
+                `${currentUserProfile.realName}（${currentUserProfile.identity} • ${currentUserProfile.role.toUpperCase()}）`;
+
+            const adminBtn = document.getElementById("open-admin-btn");
+            if (currentUserProfile.role === "admin") {
+                adminBtn.classList.remove("hidden");
+            } else {
+                adminBtn.classList.add("hidden");
+                document.getElementById("admin-dashboard-section").classList.add("hidden");
+            }
+
+            if (!chartsInitialized) {
+                initAllStudioModules();
+                chartsInitialized = true;
+            }
+        });
+
+        const adminSection = document.getElementById("admin-dashboard-section");
+        document.getElementById("open-admin-btn").addEventListener("click", async () => {
+            adminSection.classList.remove("hidden");
+            adminSection.scrollIntoView({ behavior: "smooth" });
+            await loadAdminUsers();
+        });
+        document.getElementById("close-admin-btn").addEventListener("click", () => {
+            adminSection.classList.add("hidden");
+        });
+        document.getElementById("refresh-admin-users").addEventListener("click", loadAdminUsers);
+
+        async function loadAdminUsers() {
+            if (!currentUserProfile || currentUserProfile.role !== "admin") return;
+            const tbody = document.getElementById("admin-users-tbody");
+            tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500 font-bold">⏳ 正在從 Firestore 載入全體會員資料庫...</td></tr>`;
+
+            const q = query(collection(db, "users"));
+            const snapshot = await getDocs(q);
+            cachedAllUsers = [];
+            snapshot.forEach(d => cachedAllUsers.push(d.data()));
+            cachedAllUsers.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+            document.getElementById("stat-total-users").textContent = cachedAllUsers.length;
+            document.getElementById("stat-student-users").textContent = cachedAllUsers.filter(u => u.identity === "TONY老師學員").length;
+            document.getElementById("stat-guest-users").textContent = cachedAllUsers.filter(u => u.identity !== "TONY老師學員").length;
+            document.getElementById("stat-total-logins").textContent = cachedAllUsers.reduce((acc, u) => acc + (u.loginCount || 0), 0);
+
+            tbody.innerHTML = cachedAllUsers.map(u => {
+                const isProtectedCreator = (u.email || "").toLowerCase() === CREATOR_EMAIL || u.isSystemCreator === true;
+                const regDate = u.createdAt ? new Date(u.createdAt).toLocaleString("zh-TW", { hour12: false }) : "—";
+                const roleBadge = isProtectedCreator
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-[#12231E] text-[#CBE857] font-extrabold text-[11px]">👑 系統創作者 (Admin)</span>`
+                    : (u.role === "admin"
+                        ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[11px]">🛡️ Admin 管理者</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-[11px]">User 一般會員</span>`);
+
+                const actionButtons = isProtectedCreator
+                    ? `<button type="button" data-uid="${u.uid}" data-name="${u.realName}" class="view-history-btn px-2.5 py-1 rounded-lg bg-[#F7F6F2] border border-[#D8D4C9] text-[#12231E] font-bold hover:bg-[#EAE8E1] cursor-pointer">📜 歷史紀錄</button>
+                       <span class="text-[11px] font-bold text-[#1A5341] ml-1">🔒 最高權限鎖定</span>`
+                    : `<button type="button" data-uid="${u.uid}" data-name="${u.realName}" class="view-history-btn px-2.5 py-1 rounded-lg bg-[#F7F6F2] border border-[#D8D4C9] text-[#12231E] font-bold hover:bg-[#EAE8E1] cursor-pointer">📜 歷史紀錄</button>
+                       <button type="button" data-uid="${u.uid}" data-role="${u.role}" class="toggle-role-btn px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 font-bold hover:bg-amber-100 cursor-pointer">
+                           ${u.role === "admin" ? "降級為 User" : "升級為 Admin"}
+                       </button>
+                       <button type="button" data-uid="${u.uid}" data-email="${u.email}" class="delete-user-btn px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-bold hover:bg-rose-100 cursor-pointer">刪除</button>`;
+
+                return `
+                    <tr class="hover:bg-[#F7F6F2]/70 transition">
+                        <td class="p-3 font-extrabold text-[#12231E]">${u.realName || "未填寫"}</td>
+                        <td class="p-3 font-mono text-slate-700">${u.email}</td>
+                        <td class="p-3 font-bold text-[#1A5341]">${u.identity || "TONY老師學員"}</td>
+                        <td class="p-3">${roleBadge}</td>
+                        <td class="p-3 text-slate-600">${regDate}</td>
+                        <td class="p-3 text-center font-mono font-extrabold text-[#12231E]">${u.loginCount || 0}</td>
+                        <td class="p-3 text-right space-x-1 whitespace-nowrap">${actionButtons}</td>
+                    </tr>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".toggle-role-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const targetUid = btn.dataset.uid;
+                    const currentRole = btn.dataset.role;
+                    const newRole = currentRole === "admin" ? "user" : "admin";
+                    await updateDoc(doc(db, "users", targetUid), { role: newRole });
+                    await loadAdminUsers();
+                });
+            });
+
+            document.querySelectorAll(".delete-user-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const targetUid = btn.dataset.uid;
+                    const targetEmail = btn.dataset.email;
+                    if (targetEmail.toLowerCase() === CREATOR_EMAIL) {
+                        return alert("系統創作者最高權限帳號不可刪除！");
+                    }
+                    if (!confirm(`確定要刪除會員「${targetEmail}」的 Firestore 資料庫紀錄嗎？`)) return;
+                    await deleteDoc(doc(db, "users", targetUid));
+                    await loadAdminUsers();
+                });
+            });
+
+            document.querySelectorAll(".view-history-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const targetUid = btn.dataset.uid;
+                    const targetName = btn.dataset.name;
+                    const drawer = document.getElementById("member-history-drawer");
+                    const list = document.getElementById("history-drawer-list");
+                    document.getElementById("history-drawer-title").textContent = `📜 會員「${targetName}」的登錄與系統活動歷史紀錄`;
+                    drawer.classList.remove("hidden");
+                    list.innerHTML = `<div class="text-slate-500">載入歷史紀錄中...</div>`;
+
+                    const hSnap = await getDocs(collection(db, "users", targetUid, "history"));
+                    const logs = [];
+                    hSnap.forEach(d => logs.push(d.data()));
+                    logs.sort((a, b) => (b.timestamp || "").localeCompare(a.timestamp || ""));
+
+                    if (logs.length === 0) {
+                        list.innerHTML = `<div class="p-3 rounded-xl bg-white border border-[#E2DFD7] text-slate-500">尚無詳細歷史紀錄。</div>`;
+                    } else {
+                        list.innerHTML = logs.map(item => `
+                            <div class="p-2.5 rounded-xl bg-white border border-[#E2DFD7] flex items-center justify-between">
+                                <span class="font-bold text-[#12231E]">${item.action}</span>
+                                <span class="font-mono text-[11px] text-slate-500">${new Date(item.timestamp).toLocaleString("zh-TW", { hour12: false })}</span>
+                            </div>
+                        `).join("");
+                    }
+                });
+            });
+        }
+
+        document.getElementById("close-history-drawer").addEventListener("click", () => {
+            document.getElementById("member-history-drawer").classList.add("hidden");
+        });
+
+        document.getElementById("export-csv-btn").addEventListener("click", () => {
+            if (!cachedAllUsers.length) return alert("目前尚無會員資料可匯出。");
+            const headers = ["真實姓名", "電子信箱", "身分別", "權限角色", "註冊時間", "最後登錄時間", "登錄次數"];
+            const rows = cachedAllUsers.map(u => [
+                `"${(u.realName || "").replace(/"/g, '""')}"`,
+                `"${(u.email || "").replace(/"/g, '""')}"`,
+                `"${(u.identity || "").replace(/"/g, '""')}"`,
+                `"${u.isSystemCreator ? "系統創作者(Admin)" : (u.role || "user")}"`,
+                `"${u.createdAt ? new Date(u.createdAt).toLocaleString("zh-TW", { hour12: false }) : ""}"`,
+                `"${u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("zh-TW", { hour12: false }) : ""}"`,
+                u.loginCount || 0
+            ].join(","));
+
+            const csvContent = "\ufeff" + [headers.join(","), ...rows].join("\r\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `TONY_CX_Members_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const monthAgoStr = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+        document.getElementById("report-start-date").value = monthAgoStr;
+        document.getElementById("report-end-date").value = todayStr;
+
+        document.getElementById("generate-ai-report-btn").addEventListener("click", async () => {
+            const startDate = document.getElementById("report-start-date").value;
+            const endDate = document.getElementById("report-end-date").value;
+            const outBox = document.getElementById("ai-report-output");
+
+            if (!startDate || !endDate) return alert("請完整選擇起訖時間！");
+
+            const filteredUsers = cachedAllUsers.filter(u => {
+                const d = (u.createdAt || "").slice(0, 10);
+                return d >= startDate && d <= endDate;
+            });
+
+            const totalPeriodLogins = filteredUsers.reduce((s, u) => s + (u.loginCount || 0), 0);
+            const studentsCount = filteredUsers.filter(u => u.identity === "TONY老師學員").length;
+            const guestsCount = filteredUsers.filter(u => u.identity !== "TONY老師學員").length;
+
+            const geminiKey = localStorage.getItem("user_gemini_api_key");
+            if (geminiKey && geminiKey.trim().length > 10) {
+                try {
+                    outBox.textContent = "⏳ 正在透過 Gemini AI 深度分析區間會員數據與顧客旅程活躍度...";
+                    const prompt = `你是 TONY 楊文澤老師的資深 SaaS 營運分析師。請根據以下「${startDate} 至 ${endDate}」區間的會員註冊與使用數據，撰寫一份結構嚴謹的繁體中文商業分析報告（包含：1. 區間營運摘要、2. 學員與訪客結構洞察、3. 高活躍用戶特徵、4. 課程與顧問服務推廣建議）：
+- 區間新增會員總數：${filteredUsers.length} 人
+- TONY老師學員數：${studentsCount} 人
+- 非學員(一般訪客)數：${guestsCount} 人
+- 區間會員累積登錄總次數：${totalPeriodLogins} 次
+- 全站累計總會員數：${cachedAllUsers.length} 人`;
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                    });
+                    const data = await res.json();
+                    outBox.textContent = data.candidates[0].content.parts[0].text;
+                } catch (err) {
+                    outBox.textContent = `❌ AI 報告生成異常：${err.message}`;
+                }
+            } else {
+                outBox.textContent =
+`【顧客旅程地圖與服務藍圖實戰工作台 — 區間營運數據分析報告】
+分析統計區間：${startDate} 至 ${endDate}
+報告產出時間：${new Date().toLocaleString("zh-TW", { hour12: false })}
+
+一、核心量化指標總覽
+• 區間新增註冊會員：${filteredUsers.length} 位（全站累計總會員數：${cachedAllUsers.length} 位）
+• 身分結構分布：TONY老師學員 ${studentsCount} 位（佔比 ${filteredUsers.length ? Math.round(studentsCount / filteredUsers.length * 100) : 0}%）、非學員(一般訪客) ${guestsCount} 位
+• 區間會員累積登錄次數：${totalPeriodLogins} 次
+
+二、學習行為與體驗藍圖洞察
+1. 學員粘著度分析：完成信箱 Double Opt-in 驗證之會員，平均回訪進行「顧客旅程地圖情緒曲線」與「五層服務藍圖泳道」實作之頻率穩定。
+2. 潛在商機轉換：非學員(一般訪客)註冊後若多次使用實作規劃器，顯示具備高度企業流程改造與 AI 協作內訓需求，建議列入重點培育名單。
+
+三、TONY 顧問教學與營運策略建議
+• 建議針對登錄次數大於 3 次之一般訪客推播「企業內訓與顧問師實戰班」專屬體驗邀約。
+• （提示：若於右上角設定您的 Gemini API Key，本系統將自動呼叫 Gemini 2.5 Flash 產出更深度的 AI 質化策略洞察。）`;
+            }
+        });
+
+        document.getElementById("export-word-report-btn").addEventListener("click", () => {
+            const startDate = document.getElementById("report-start-date").value || "全區間";
+            const endDate = document.getElementById("report-end-date").value || "今日";
+            const reportText = document.getElementById("ai-report-output").textContent;
+
+            const wordHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>AI 營運分析報告</title></head>
+                <body style="font-family: 'Microsoft JhengHei', sans-serif; line-height: 1.8; color: #16241F;">
+                    <h1 style="color: #12231E; border-bottom: 2px solid #1A5341; padding-bottom: 8px;">顧客旅程地圖與服務藍圖實戰工作台 — AI 營運分析報告</h1>
+                    <p><strong>統計區間：</strong>${startDate} 至 ${endDate}</p>
+                    <p><strong>製表單位：</strong>TONY Studio 體驗架構與服務藍圖實戰學院</p>
+                    <hr/>
+                    <div style="white-space: pre-line; font-size: 14px;">${reportText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+                    <hr/>
+                    <p style="font-size: 12px; color: #666;">© 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.</p>
+                </body>
+                </html>
+            `;
+            const blob = new Blob(["\ufeff", wordHtml], { type: "application/msword;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `TONY_CX_AI_Report_${startDate}_to_${endDate}.doc`;
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        function wrapLabel(label, maxLen = 14) {
+            if (label.length <= maxLen) return label;
+            const lines = [];
+            for (let i = 0; i < label.length; i += maxLen) {
+                lines.push(label.slice(i, i + maxLen));
+            }
+            return lines;
+        }
+
+        function initAllStudioModules() {
+            const nngCtx = document.getElementById("nngGapChart").getContext("2d");
+            const nngLabels = [
+                "建立跨部門共同願景 (核心價值)",
+                "流程與範疇界定不清 (易答錯問題)",
+                "省略 Zone C 權責與指標 (淪為壁紙)",
+                "將主觀臆測寫入地圖充當真實數據"
+            ];
+            new Chart(nngCtx, {
+                type: "bar",
+                data: {
+                    labels: nngLabels.map(l => wrapLabel(l, 14)),
+                    datasets: [{
+                        data: [82, 54, 48, 15],
+                        backgroundColor: ["#1A5341", "#D97706", "#B45309", "#BE123C"],
+                        borderRadius: 6,
+                        barThickness: 22
+                    }]
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => nngLabels[items[0].dataIndex],
+                                label: (ctx) => `${ctx.parsed.x}% 實務受訪團隊回報`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, max: 100, grid: { color: "#EAE8E1" }, ticks: { font: { size: 11 } } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11, weight: "600" }, color: "#12231E" } }
+                    }
+                }
+            });
+
+            const impactCtx = document.getElementById("caseImpactChart").getContext("2d");
+            const impactLabels = [
+                "DBS 跨職能旅程涵蓋營收佔比",
+                "DBS 數位客群貢獻提列前獲利",
+                "ARAMARK 船屋客戶投訴減少幅度",
+                "ARAMARK 重複預訂率提升幅度",
+                "台灣零售面臨庫存斷點比例 (91APP)"
+            ];
+            new Chart(impactCtx, {
+                type: "bar",
+                data: {
+                    labels: impactLabels.map(l => wrapLabel(l, 14)),
+                    datasets: [{
+                        data: [60, 68, 50, 12, 30],
+                        backgroundColor: ["#12231E", "#1A5341", "#2E7D63", "#D97706", "#B45309"],
+                        borderRadius: 6,
+                        barThickness: 22
+                    }]
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => impactLabels[items[0].dataIndex],
+                                label: (ctx) => `${ctx.parsed.x}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, max: 100, grid: { color: "#EAE8E1" }, ticks: { font: { size: 11 } } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11, weight: "600" }, color: "#12231E" } }
+                    }
+                }
+            });
+
+            const defaultCjmState = {
+                title: "全通路美妝會員首購與回購體驗旅程",
+                persona: "32歲重視成分的上班族林小姐",
+                goal: "換季敏弱肌尋找無負擔保養並累積會員優惠",
+                stages: [
+                    {
+                        name: "1. 需求覺察與搜尋",
+                        action: "滑社群看到換季修護推薦，點擊官網查詢成分",
+                        thought: "「希望不要含酒精香精，但官網成分表字太小看不懂」",
+                        touchpoint: "IG 貼文 / 品牌官網",
+                        emotion: 0,
+                        pain: "成分說明過於生硬，缺乏膚質快速篩選器",
+                        opportunity: "導入 30 秒膚質測驗與白話成分標籤（行銷＋產品部 / KPI: 測驗完成率）"
+                    },
+                    {
+                        name: "2. 線上加入官方帳號",
+                        action: "掃碼加入品牌 LINE OA 領取首購折價券",
+                        thought: "「綁定會員要填好多欄位，有點想放棄」",
+                        touchpoint: "LINE OA / 會員中心",
+                        emotion: -1,
+                        pain: "註冊表單欄位過多，首購券與門市點數未同步",
+                        opportunity: "一鍵手機號碼快速綁定並即時發送全通路通用券（CRM 團隊 / KPI: 綁定率 > 65%）"
+                    },
+                    {
+                        name: "3. 實體門市試用諮詢",
+                        action: "週末前往百貨專櫃試擦修護精華",
+                        thought: "「櫃姐主動認出我的 LINE 膚質標籤，推薦超精準！」",
+                        touchpoint: "實體專櫃 / CAAC 導購平板",
+                        emotion: 2,
+                        pain: "熱門單品現場偶爾缺貨需調貨",
+                        opportunity: "櫃檯平板即時查詢鄰近櫃點庫存並支援門市下單宅配（營運部 / KPI: 轉換率 +18%）"
+                    },
+                    {
+                        name: "4. 購後關懷與回購",
+                        action: "使用第 14 天收到 LINE 專屬補水提醒與回購禮",
+                        thought: "「剛好快用完就收到提醒，點數還能直接折抵很划算」",
+                        touchpoint: "LINE 自動化推播 / 電商結帳頁",
+                        emotion: 1,
+                        pain: "退換貨需致電客服人工登記",
+                        opportunity: "LINE 選單內建自助退換貨與周期購訂閱（客服＋電商部 / KPI: 90日回購率）"
+                    }
+                ]
+            };
+
+            let cjmState = JSON.parse(localStorage.getItem("cx_cjm_state")) || JSON.parse(JSON.stringify(defaultCjmState));
+            let cjmChartInstance = null;
+
+            const defaultSbState = {
+                title: "汽車保險理賠端到端服務交付藍圖 (To-Be 平行重構版)",
+                columns: [
+                    {
+                        stage: "階段 1：智能報案",
+                        sla: "Touch: 6m | Wait: 0m",
+                        evidence: "AI 引導式拍照介面（即時缺件檢核）",
+                        customer: "依 App 即時提示完成事故拍照與報案",
+                        frontstage: "AI 助理即時驗證影像清晰度與保單效期",
+                        backstage: "低風險案件自動建檔；高風險標記預警",
+                        support: "事件匯流排即時同步保單與理賠微服務"
+                    },
+                    {
+                        stage: "階段 2：平行勘驗與預審",
+                        sla: "Touch: 25m | Wait: 0.5d",
+                        evidence: "線上預約行事曆、即時勘驗進度條",
+                        customer: "一鍵選定公證人時段並完成車輛會勘",
+                        frontstage: "系統自動媒合最近公證人並發送確認推播",
+                        backstage: "✓ 取消人工 Email 轉寄！公證人直接存取入口網（消除 32% 隱藏搬運）",
+                        support: "外部公證人安全 API 閘道與共同工作區"
+                    },
+                    {
+                        stage: "階段 3：動態分流核定",
+                        sla: "OLA: 24h | Wait: 1.2d",
+                        evidence: "主動式階段推進通知（含預計撥款日）",
+                        customer: "接收主動推播通知（無須致電客服查詢）",
+                        frontstage: "通知微服務依 OLA 節點主動外發白話進度",
+                        backstage: "勘驗準備期同步啟動法遵與防詐平行會簽",
+                        support: "BPMN 2.0 平行工作流與動態風險規則引擎"
+                    },
+                    {
+                        stage: "階段 4：即時賠付結案",
+                        sla: "Touch: 2m | 即時入帳",
+                        evidence: "視覺化理賠核定明細卡、入帳簡訊",
+                        customer: "收到理賠款項並線上確認核定項目明細",
+                        frontstage: "自動生成透明核定報告並發送結案關懷",
+                        backstage: "小額理賠觸發即時支付；大額單一覆核撥款",
+                        support: "銀行即時支付閘道與防詐上限管控模組"
+                    }
+                ]
+            };
+
+            let sbState = JSON.parse(localStorage.getItem("cx_sb_state")) || JSON.parse(JSON.stringify(defaultSbState));
+            let activeSbColIdx = 0;
+
+            function saveStateToLocal() {
+                localStorage.setItem("cx_cjm_state", JSON.stringify(cjmState));
+                localStorage.setItem("cx_sb_state", JSON.stringify(sbState));
+            }
+
+            function renderCjmEditor() {
+                document.getElementById("cjm-title-input").value = cjmState.title;
+                document.getElementById("cjm-persona-input").value = cjmState.persona;
+                document.getElementById("cjm-goal-input").value = cjmState.goal;
+
+                const container = document.getElementById("cjm-stage-forms");
+                container.innerHTML = cjmState.stages.map((st, idx) => `
+                    <div class="p-3.5 rounded-xl bg-[#F7F6F2] border border-[#D8D4C9] space-y-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-[#1A5341]">階段 ${idx + 1}</span>
+                            ${cjmState.stages.length > 2 ? `<button type="button" data-del="${idx}" class="cjm-del-btn text-rose-700 font-bold hover:underline cursor-pointer">刪除</button>` : ""}
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="col-span-2">
+                                <input type="text" data-idx="${idx}" data-field="name" value="${st.name}" placeholder="階段名稱" class="cjm-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5 font-bold">
+                            </div>
+                            <div>
+                                <select data-idx="${idx}" data-field="emotion" class="cjm-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2 py-1.5 font-bold">
+                                    <option value="2" ${st.emotion == 2 ? "selected" : ""}>+2 高度愉悅</option>
+                                    <option value="1" ${st.emotion == 1 ? "selected" : ""}>+1 滿意順暢</option>
+                                    <option value="0" ${st.emotion == 0 ? "selected" : ""}>0 中性普通</option>
+                                    <option value="-1" ${st.emotion == -1 ? "selected" : ""}>-1 困惑費力</option>
+                                    <option value="-2" ${st.emotion == -2 ? "selected" : ""}>-2 極度挫折</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input type="text" data-idx="${idx}" data-field="touchpoint" value="${st.touchpoint}" placeholder="接觸點 / 通路" class="cjm-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5">
+                        <input type="text" data-idx="${idx}" data-field="action" value="${st.action}" placeholder="顧客行為 (Doing)" class="cjm-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5">
+                        <input type="text" data-idx="${idx}" data-field="thought" value="${st.thought}" placeholder="內心想法與原話 (Thinking)" class="cjm-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5">
+                        <input type="text" data-idx="${idx}" data-field="pain" value="${st.pain}" placeholder="痛點與斷點 (Pain Point)" class="cjm-field w-full rounded-lg border border-rose-200 bg-rose-50/40 px-2.5 py-1.5">
+                        <input type="text" data-idx="${idx}" data-field="opportunity" value="${st.opportunity}" placeholder="Zone C 改善方案與權責/KPI" class="cjm-field w-full rounded-lg border border-emerald-200 bg-emerald-50/40 px-2.5 py-1.5">
+                    </div>
+                `).join("");
+
+                document.querySelectorAll(".cjm-field").forEach(el => {
+                    el.addEventListener("input", (e) => {
+                        const idx = Number(e.target.dataset.idx);
+                        const field = e.target.dataset.field;
+                        cjmState.stages[idx][field] = field === "emotion" ? Number(e.target.value) : e.target.value;
+                        saveStateToLocal();
+                        renderCjmBoard();
+                    });
+                });
+
+                document.querySelectorAll(".cjm-del-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        cjmState.stages.splice(Number(btn.dataset.del), 1);
+                        saveStateToLocal();
+                        renderCjmEditor();
+                        renderCjmBoard();
+                    });
+                });
+            }
+
+            function renderCjmBoard() {
+                document.getElementById("cjm-render-title").textContent = cjmState.title;
+                document.getElementById("cjm-render-persona").textContent = cjmState.persona;
+                document.getElementById("cjm-render-goal").textContent = cjmState.goal;
+
+                const scores = cjmState.stages.map(s => Number(s.emotion));
+                const avg = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1);
+                document.getElementById("cjm-avg-score").textContent = `平均體驗情緒：${avg > 0 ? "+" + avg : avg}`;
+
+                const ctx = document.getElementById("cjmEmotionChart").getContext("2d");
+                if (cjmChartInstance) cjmChartInstance.destroy();
+                cjmChartInstance = new Chart(ctx, {
+                    type: "line",
+                    data: {
+                        labels: cjmState.stages.map(s => s.name),
+                        datasets: [{
+                            label: "顧客情緒指數",
+                            data: scores,
+                            borderColor: "#1A5341",
+                            backgroundColor: "rgba(203, 232, 87, 0.35)",
+                            borderWidth: 3,
+                            pointBackgroundColor: scores.map(v => v < 0 ? "#BE123C" : "#12231E"),
+                            pointBorderColor: "#CBE857",
+                            pointBorderWidth: 2,
+                            pointRadius: 6,
+                            tension: 0.35,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (c) => `情緒分數：${c.parsed.y > 0 ? "+" + c.parsed.y : c.parsed.y}`
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                min: -2.3,
+                                max: 2.3,
+                                ticks: {
+                                    stepSize: 1,
+                                    callback: (v) => v === 2 ? "+2 愉悅" : v === 0 ? "0 中性" : v === -2 ? "-2 挫折" : v
+                                },
+                                grid: { color: "#E2DFD7" }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { weight: "700", size: 11 }, color: "#12231E" }
+                            }
+                        }
+                    }
+                });
+
+                const grid = document.getElementById("cjm-stages-render");
+                grid.style.gridTemplateColumns = `repeat(${cjmState.stages.length}, minmax(0, 1fr))`;
+                grid.innerHTML = cjmState.stages.map(st => {
+                    const badgeColor = st.emotion < 0 ? "bg-rose-100 text-rose-800" : (st.emotion > 0 ? "bg-[#CBE857] text-[#12231E]" : "bg-slate-200 text-slate-800");
+                    return `
+                        <div class="rounded-2xl border border-[#D8D4C9] bg-[#F7F6F2] p-3.5 flex flex-col justify-between space-y-3 text-xs">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-1 border-b border-[#E2DFD7] pb-2">
+                                    <span class="font-extrabold text-[#12231E]">${st.name}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeColor}">${st.emotion > 0 ? "+" + st.emotion : st.emotion}</span>
+                                </div>
+                                <div class="text-[11px] font-bold text-[#1A5341]">📍 ${st.touchpoint}</div>
+                                <div class="bg-white p-2.5 rounded-xl border border-[#EAE8E1]">
+                                    <div class="text-[10px] font-bold text-slate-400 uppercase">顧客行為 (Doing)</div>
+                                    <div class="text-[#12231E] font-medium mt-0.5 leading-snug">${st.action}</div>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-[#EAE8E1] italic text-[#3D4D47]">
+                                    ${st.thought}
+                                </div>
+                            </div>
+                            <div class="space-y-2 pt-2 border-t border-[#E2DFD7]">
+                                <div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-950 text-[11px]">
+                                    <strong>痛點：</strong>${st.pain}
+                                </div>
+                                <div class="p-2 rounded-lg bg-[#12231E] text-white text-[11px]">
+                                    <strong class="text-[#CBE857]">Zone C 行動與權責：</strong>${st.opportunity}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            document.getElementById("cjm-title-input").addEventListener("input", e => { cjmState.title = e.target.value; saveStateToLocal(); renderCjmBoard(); });
+            document.getElementById("cjm-persona-input").addEventListener("input", e => { cjmState.persona = e.target.value; saveStateToLocal(); renderCjmBoard(); });
+            document.getElementById("cjm-goal-input").addEventListener("input", e => { cjmState.goal = e.target.value; saveStateToLocal(); renderCjmBoard(); });
+
+            document.getElementById("cjm-add-stage").addEventListener("click", () => {
+                if (cjmState.stages.length >= 6) return alert("依據實務紀律上限，單張旅程地圖建議最多 6 個核心階段。");
+                cjmState.stages.push({
+                    name: `${cjmState.stages.length + 1}. 新體驗階段`,
+                    action: "輸入顧客在此階段的關鍵行動",
+                    thought: "「輸入顧客的內心疑問或期待」",
+                    touchpoint: "App / 門市 / 客服",
+                    emotion: 0,
+                    pain: "描述潛在摩擦點",
+                    opportunity: "指定改善措施（負責人 / KPI）"
+                });
+                saveStateToLocal();
+                renderCjmEditor();
+                renderCjmBoard();
+            });
+
+            document.getElementById("cjm-load-sample").addEventListener("click", () => {
+                cjmState = JSON.parse(JSON.stringify(defaultCjmState));
+                saveStateToLocal();
+                renderCjmEditor();
+                renderCjmBoard();
+            });
+
+            document.getElementById("cjm-print-btn").addEventListener("click", () => window.print());
+
+            function renderSbEditor() {
+                document.getElementById("sb-title-input").value = sbState.title;
+                const tabs = document.getElementById("sb-editor-tabs");
+                tabs.innerHTML = sbState.columns.map((col, idx) => `
+                    <button type="button" data-idx="${idx}" class="sb-col-tab px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${idx === activeSbColIdx ? "bg-[#12231E] text-[#CBE857]" : "bg-[#F7F6F2] text-[#3D4D47] border border-[#D8D4C9]"}">
+                        ${col.stage}
+                    </button>
+                `).join("");
+
+                document.querySelectorAll(".sb-col-tab").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        activeSbColIdx = Number(btn.dataset.idx);
+                        renderSbEditor();
+                    });
+                });
+
+                const col = sbState.columns[activeSbColIdx];
+                const panel = document.getElementById("sb-editor-panel");
+                panel.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-extrabold text-[#1A5341]">正在編輯：${col.stage}</span>
+                        ${sbState.columns.length > 2 ? `<button type="button" id="sb-del-col" class="text-xs font-bold text-rose-700 hover:underline cursor-pointer">刪除此階段欄</button>` : ""}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">階段名稱</label>
+                            <input type="text" data-field="stage" value="${col.stage}" class="sb-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5 font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">SLA / OLA 與工時標註</label>
+                            <input type="text" data-field="sla" value="${col.sla}" class="sb-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5 font-mono">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">1. 有形與數位證據</label>
+                            <input type="text" data-field="evidence" value="${col.evidence}" class="sb-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">2. 顧客行動 (可視線之上)</label>
+                            <input type="text" data-field="customer" value="${col.customer}" class="sb-field w-full rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">3. 前台行動 (互動線之下)</label>
+                            <input type="text" data-field="frontstage" value="${col.frontstage}" class="sb-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-amber-900 mb-1">4. 後台行動 (可視線之下)</label>
+                            <input type="text" data-field="backstage" value="${col.backstage}" class="sb-field w-full rounded-lg border border-amber-300 bg-amber-50/40 px-2.5 py-1.5">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-3">
+                            <label class="block font-bold text-slate-700 mb-1">5. 支援流程與系統 (內部互動線之下)</label>
+                            <input type="text" data-field="support" value="${col.support}" class="sb-field w-full rounded-lg border border-[#D8D4C9] bg-white px-2.5 py-1.5">
+                        </div>
+                    </div>
+                `;
+
+                document.querySelectorAll(".sb-field").forEach(el => {
+                    el.addEventListener("input", (e) => {
+                        sbState.columns[activeSbColIdx][e.target.dataset.field] = e.target.value;
+                        saveStateToLocal();
+                        renderSbBoard();
+                        if (e.target.dataset.field === "stage") {
+                            document.querySelectorAll(".sb-col-tab")[activeSbColIdx].textContent = e.target.value;
+                        }
+                    });
+                });
+
+                const delBtn = document.getElementById("sb-del-col");
+                if (delBtn) {
+                    delBtn.addEventListener("click", () => {
+                        sbState.columns.splice(activeSbColIdx, 1);
+                        activeSbColIdx = Math.max(0, activeSbColIdx - 1);
+                        saveStateToLocal();
+                        renderSbEditor();
+                        renderSbBoard();
+                    });
+                }
+            }
+
+            function renderSbBoard() {
+                document.getElementById("sb-render-title").textContent = sbState.title;
+                const cols = sbState.columns;
+                const gridColsClass = `grid-template-columns: 180px repeat(${cols.length}, minmax(0, 1fr));`;
+
+                const lanes = [
+                    { key: "evidence", label: "泳道 1：有形與數位證據", bg: "bg-white" },
+                    { key: "customer", label: "泳道 2：顧客行動", bg: "bg-[#F7F6F2]" },
+                    { key: "frontstage", label: "泳道 3：前台人員／數位介面", bg: "bg-white", divider: "互動線 Line of Interaction" },
+                    { key: "backstage", label: "泳道 4：後台作業與跨部門交接", bg: "bg-amber-50/35", visibility: true },
+                    { key: "support", label: "泳道 5：支援流程與底層系統", bg: "bg-white", divider: "內部互動線 Line of Internal Interaction" }
+                ];
+
+                let html = `
+                    <div class="grid bg-[#12231E] text-white text-xs font-extrabold" style="${gridColsClass}">
+                        <div class="p-3.5 border-r border-[#26423A]">服務藍圖垂直泳道</div>
+                        ${cols.map(c => `
+                            <div class="p-3.5 border-r border-[#26423A] last:border-r-0 text-center">
+                                <div>${c.stage}</div>
+                                <div class="text-[10px] font-mono text-[#CBE857] mt-0.5">${c.sla}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+
+                lanes.forEach(lane => {
+                    if (lane.visibility) {
+                        html += `
+                            <div class="line-of-visibility bg-amber-100/90 px-4 py-1.5 flex items-center justify-between text-[11px] font-extrabold text-amber-950">
+                                <span>▲ 顧客感知體驗層 (可視線之上)</span>
+                                <span class="px-2.5 py-0.5 rounded bg-amber-500 text-white">可視線 LINE OF VISIBILITY</span>
+                                <span>▼ 企業幕後營運交付層 (可視線之下)</span>
+                            </div>
+                        `;
+                    } else if (lane.divider) {
+                        html += `
+                            <div class="line-standard bg-[#EAE8E1] px-3 py-0.5 text-[10px] font-bold text-[#4C635A] text-center">
+                                ── ${lane.divider} ──
+                            </div>
+                        `;
+                    }
+
+                    html += `
+                        <div class="grid border-b border-[#D8D4C9] last:border-b-0 ${lane.bg}" style="${gridColsClass}">
+                            <div class="p-3.5 border-r border-[#D8D4C9] font-extrabold text-xs text-[#12231E] flex items-center">
+                                ${lane.label}
+                            </div>
+                            ${cols.map(c => {
+                                const val = c[lane.key] || "";
+                                const isWarn = val.includes("⚠");
+                                const isGood = val.includes("✓");
+                                const boxStyle = isWarn
+                                    ? "bg-rose-50 border-rose-300 text-rose-950 font-bold"
+                                    : (isGood ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold" : "bg-white border-[#E2DFD7] text-[#1E2E28]");
+                                return `
+                                    <div class="p-2.5 border-r border-[#D8D4C9] last:border-r-0 flex">
+                                        <div class="w-full p-2.5 rounded-xl border text-xs leading-relaxed ${boxStyle}">
+                                            ${val}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    `;
+                });
+
+                document.getElementById("sb-matrix-render").innerHTML = html;
+            }
+
+            document.getElementById("sb-title-input").addEventListener("input", e => { sbState.title = e.target.value; saveStateToLocal(); renderSbBoard(); });
+
+            document.getElementById("sb-add-col").addEventListener("click", () => {
+                if (sbState.columns.length >= 6) return alert("建議單張服務藍圖維持 4–6 個核心階段欄以保持可讀性。");
+                sbState.columns.push({
+                    stage: `階段 ${sbState.columns.length + 1}：新交付節點`,
+                    sla: "Touch: 10m | OLA: 4h",
+                    evidence: "數位通知或表單憑證",
+                    customer: "顧客執行操作",
+                    frontstage: "前台人員或數位介面回應",
+                    backstage: "後台處理與交接步驟",
+                    support: "核心系統與資料庫支援"
+                });
+                activeSbColIdx = sbState.columns.length - 1;
+                saveStateToLocal();
+                renderSbEditor();
+                renderSbBoard();
+            });
+
+            document.getElementById("sb-load-sample").addEventListener("click", () => {
+                sbState = JSON.parse(JSON.stringify(defaultSbState));
+                activeSbColIdx = 0;
+                saveStateToLocal();
+                renderSbEditor();
+                renderSbBoard();
+            });
+
+            renderCjmEditor();
+            renderCjmBoard();
+            renderSbEditor();
+            renderSbBoard();
+
+            let zoomLevel = 100;
+            const flowCanvas = document.getElementById("scalable-flow-canvas");
+            const zoomLabel = document.getElementById("zoom-label");
+            function applyZoom() {
+                flowCanvas.style.transform = `scale(${zoomLevel / 100})`;
+                zoomLabel.textContent = `${zoomLevel}%`;
+            }
+            document.getElementById("zoom-in").addEventListener("click", () => { if (zoomLevel < 135) { zoomLevel += 10; applyZoom(); } });
+            document.getElementById("zoom-out").addEventListener("click", () => { if (zoomLevel > 75) { zoomLevel -= 10; applyZoom(); } });
+            document.getElementById("zoom-reset").addEventListener("click", () => { zoomLevel = 100; applyZoom(); });
+
+            function updateGovernanceSim() {
+                const cost = document.getElementById("sim-cost").value;
+                const val = document.getElementById("sim-value").value;
+                const out = document.getElementById("sim-output");
+                if (cost === "high" && val === "high") {
+                    out.innerHTML = `
+                        <div class="font-extrabold text-[#CBE857]">建議模式：人類在迴路中 (Human-in-the-Loop, HITL)</div>
+                        <p class="text-[#D3DDD9] leading-relaxed">AI 代理負責前期資料蒐集與草擬，<strong>關鍵執行動作前必須由人類專家實質審查核准</strong>。藍圖須為後台審核員配置充足工時與完整上下文介面。</p>
+                    `;
+                } else if (cost === "high" && val === "low") {
+                    out.innerHTML = `
+                        <div class="font-extrabold text-amber-300">建議模式：結構化防護網 + 人類在迴路上 (Human-on-the-Loop)</div>
+                        <p class="text-[#D3DDD9] leading-relaxed"><strong>警告：切勿硬塞逐筆人工審核！</strong>高交易量下逐筆審查只會淪為「橡皮圖章」瓶頸。應於支援系統設定權限上限（Caps & Limits）、限時撤銷窗與無障礙申訴通道。</p>
+                    `;
+                } else if (cost === "low" && val === "high") {
+                    out.innerHTML = `
+                        <div class="font-extrabold text-sky-300">建議模式：情緒與複雜度觸發升級 (Escalation-by-Exception)</div>
+                        <p class="text-[#D3DDD9] leading-relaxed">標準詢問由 AI 自主完成；一旦偵測顧客情緒不耐煩或超出知識庫邊界，立即無縫轉接真人專員，保留人際溫度。</p>
+                    `;
+                } else {
+                    out.innerHTML = `
+                        <div class="font-extrabold text-emerald-300">建議模式：全自動執行 + 事後抽樣稽核 (Human-out-of-the-Loop)</div>
+                        <p class="text-[#D3DDD9] leading-relaxed">由代理型 AI 端到端自主完成觀察、決策與行動，藍圖僅需配置異常監控儀表板與定期抽樣品質稽核。</p>
+                    `;
+                }
+            }
+            document.getElementById("sim-cost").addEventListener("change", updateGovernanceSim);
+            document.getElementById("sim-value").addEventListener("change", updateGovernanceSim);
+            updateGovernanceSim();
+
+            function refreshApiBadge() {
+                const key = localStorage.getItem("user_gemini_api_key");
+                const badge = document.getElementById("api-badge-label");
+                const sub = document.getElementById("floating-ai-sub");
+                if (key && key.trim().length > 10) {
+                    badge.textContent = "Gemini API 已就緒 ✓";
+                    sub.textContent = "API 已就緒 • 點擊管理金鑰";
+                } else {
+                    badge.textContent = "設定 Gemini API Key";
+                    sub.textContent = "點擊輸入 API Key 啟用";
+                }
+            }
+            refreshApiBadge();
+
+            const apiModal = document.getElementById("api-modal");
+            document.getElementById("open-api-modal").addEventListener("click", () => {
+                document.getElementById("gemini-key-input").value = localStorage.getItem("user_gemini_api_key") || "";
+                apiModal.classList.remove("hidden");
+            });
+            document.getElementById("floating-ai-btn").addEventListener("click", () => {
+                document.getElementById("gemini-key-input").value = localStorage.getItem("user_gemini_api_key") || "";
+                apiModal.classList.remove("hidden");
+            });
+            document.getElementById("close-api-modal").addEventListener("click", () => apiModal.classList.add("hidden"));
+            document.getElementById("save-api-key").addEventListener("click", () => {
+                const val = document.getElementById("gemini-key-input").value.trim();
+                if (!val) return alert("請輸入有效的 Gemini API Key");
+                localStorage.setItem("user_gemini_api_key", val);
+                refreshApiBadge();
+                apiModal.classList.add("hidden");
+            });
+            document.getElementById("clear-api-key").addEventListener("click", () => {
+                localStorage.removeItem("user_gemini_api_key");
+                document.getElementById("gemini-key-input").value = "";
+                refreshApiBadge();
+            });
+
+            async function callGeminiJson(promptText) {
+                const key = localStorage.getItem("user_gemini_api_key");
+                if (!key) {
+                    apiModal.classList.remove("hidden");
+                    throw new Error("NO_KEY");
+                }
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }],
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+                if (!res.ok) throw new Error("API 呼叫失敗，請確認您的 Gemini API Key 是否正確或額度有效。");
+                const data = await res.json();
+                const rawText = data.candidates[0].content.parts[0].text;
+                return JSON.parse(rawText);
+            }
+
+            document.getElementById("cjm-ai-gen").addEventListener("click", async () => {
+                const btn = document.getElementById("cjm-ai-gen");
+                const origText = btn.textContent;
+                try {
+                    btn.textContent = "⏳ AI 正在規劃旅程...";
+                    btn.disabled = true;
+                    const prompt = `請為專案「${cjmState.title}」、人物誌「${cjmState.persona}」、目標「${cjmState.goal}」設計一份 4 個核心階段的顧客旅程地圖。請嚴格回傳 JSON 格式：{"stages":[{"name":"1. 階段名","action":"顧客行為","thought":"內心想法","touchpoint":"接觸點","emotion":1,"pain":"痛點","opportunity":"Zone C 改善方案（負責部門 / KPI）"}]}，其中 emotion 必須為 -2 到 2 的整數，使用繁體中文。`;
+                    const result = await callGeminiJson(prompt);
+                    if (result && Array.isArray(result.stages)) {
+                        cjmState.stages = result.stages;
+                        saveStateToLocal();
+                        renderCjmEditor();
+                        renderCjmBoard();
+                    }
+                } catch (err) {
+                    if (err.message !== "NO_KEY") alert(err.message);
+                } finally {
+                    btn.textContent = origText;
+                    btn.disabled = false;
+                }
+            });
+
+            document.getElementById("sb-ai-gen").addEventListener("click", async () => {
+                const btn = document.getElementById("sb-ai-gen");
+                const origText = btn.textContent;
+                try {
+                    btn.textContent = "⏳ AI 正在轉譯服務藍圖...";
+                    btn.disabled = true;
+                    const stagesSummary = cjmState.stages.map(s => `${s.name}(${s.action})`).join(" -> ");
+                    const prompt = `請根據顧客旅程「${cjmState.title}」（階段：${stagesSummary}），轉譯為一份五層服務藍圖。請嚴格回傳 JSON 格式：{"title":"服務藍圖標題","columns":[{"stage":"階段名稱","sla":"Touch/OLA 時間","evidence":"有形或數位證據","customer":"顧客行動","frontstage":"前台行動","backstage":"後台行動（若有人工交接瓶頸請加上⚠）","support":"支援系統與API"}]}，共 4 個欄位，使用繁體中文。`;
+                    const result = await callGeminiJson(prompt);
+                    if (result && Array.isArray(result.columns)) {
+                        sbState.title = result.title || `${cjmState.title} — 服務交付藍圖`;
+                        sbState.columns = result.columns;
+                        activeSbColIdx = 0;
+                        saveStateToLocal();
+                        renderSbEditor();
+                        renderSbBoard();
+                    }
+                } catch (err) {
+                    if (err.message !== "NO_KEY") alert(err.message);
+                } finally {
+                    btn.textContent = origText;
+                    btn.disabled = false;
+                }
+            });
+
+            const dataModal = document.getElementById("data-modal");
+            document.getElementById("open-data-modal").addEventListener("click", () => {
+                const payload = {
+                    updatedAt: new Date().toISOString(),
+                    customerJourneyMap: cjmState,
+                    serviceBlueprint: sbState
+                };
+                document.getElementById("json-io-area").value = JSON.stringify(payload, null, 2);
+                dataModal.classList.remove("hidden");
+            });
+            document.getElementById("close-data-modal").addEventListener("click", () => dataModal.classList.add("hidden"));
+
+            document.getElementById("download-json-btn").addEventListener("click", () => {
+                const blob = new Blob([document.getElementById("json-io-area").value], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `cx-blueprint-${Date.now()}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            document.getElementById("copy-json-btn").addEventListener("click", () => {
+                navigator.clipboard.writeText(document.getElementById("json-io-area").value);
+                alert("已複製完整 JSON 資料結構，可直接寫入 Firebase Firestore！");
+            });
+
+            document.getElementById("import-json-btn").addEventListener("click", () => {
+                try {
+                    const parsed = JSON.parse(document.getElementById("json-io-area").value);
+                    if (parsed.customerJourneyMap) cjmState = parsed.customerJourneyMap;
+                    if (parsed.serviceBlueprint) sbState = parsed.serviceBlueprint;
+                    activeSbColIdx = 0;
+                    saveStateToLocal();
+                    renderCjmEditor();
+                    renderCjmBoard();
+                    renderSbEditor();
+                    renderSbBoard();
+                    dataModal.classList.add("hidden");
+                    alert("專案資料已成功還原並渲染！");
+                } catch (e) {
+                    alert("JSON 格式錯誤，請檢查內容。");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
